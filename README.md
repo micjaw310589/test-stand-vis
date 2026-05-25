@@ -10,6 +10,7 @@
 - [x] "hello world": make electron app display angular page
 
 - [ ] connection with backend
+    - [x] create API documentation
 - [ ] (very) simple data presentation
 - [ ] apache echarts implementation (proof of concept)
 - [ ] data export to file
