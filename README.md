@@ -1,10 +1,15 @@
 # implementation plan
 ###### idk i dunno what im doing
 
-- [] prerequirements:
+- [x] prerequirements:
     - [x] download npm
     - [x] create github repo
     - [x] create angular+electron project
     - [x] configure vs-code
-    - [] initial commit
+    - [x] initial commit
 - [x] "hello world": make electron app display angular page
+
+- [ ] connection with backend
+- [ ] (very) simple data presentation
+- [ ] apache echarts implementation (proof of concept)
+- [ ] data export to file
