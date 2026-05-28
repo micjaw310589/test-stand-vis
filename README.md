@@ -14,3 +14,4 @@
 - [ ] (very) simple data presentation
 - [ ] apache echarts implementation (proof of concept)
 - [ ] data export to file
+- [ ] system control (start, stop, change parameters etc.)
