@@ -10,6 +10,12 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+node_modules
+dist
+out
+.DS_Store
+.eslintcache
+*.log*
 
 # IDEs and editors
 .idea/

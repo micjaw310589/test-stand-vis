@@ -4,7 +4,7 @@
 - [x] prerequirements:
     - [x] download npm
     - [x] create github repo
-    - [x] create angular+electron project
+    - [x] create vue+electron project
     - [x] configure vs-code
     - [x] initial commit
 - [x] "hello world": make electron app display simplest page in existance
