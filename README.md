@@ -7,7 +7,7 @@
     - [x] create angular+electron project
     - [x] configure vs-code
     - [x] initial commit
-- [x] "hello world": make electron app display angular page
+- [x] "hello world": make electron app display simplest page in existance
 
 - [ ] connection with backend
     - [x] create API documentation
