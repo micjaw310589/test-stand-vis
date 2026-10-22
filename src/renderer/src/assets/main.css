@@ -5,7 +5,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-image: url('./wavy-lines.svg');
+  background-image: url('./babilon.png');
   background-size: cover;
   user-select: none;
 }
@@ -74,6 +74,14 @@ code {
 
 .vue {
   background: -webkit-linear-gradient(315deg, #42d392 25%, #647eff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.hell {
+  background: -webkit-linear-gradient(315deg, #ce0303 25%, #c98217);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
