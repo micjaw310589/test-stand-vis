@@ -9,7 +9,7 @@
     - [x] initial commit
 - [x] "hello world": make electron app display simplest page in existance
 
-- [ ] connection with backend
+- [x] connection with backend
     - [x] create API documentation
 - [ ] (very) simple data presentation
 - [ ] apache echarts implementation (proof of concept)
