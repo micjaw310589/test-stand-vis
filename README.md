@@ -11,7 +11,7 @@
 
 - [x] connection with backend
     - [x] create API documentation
-- [ ] (very) simple data presentation
+    - [x] check how to send and receive data
+- [ ] plan out and implement the layers /w very simple data presentation
 - [ ] apache echarts implementation (proof of concept)
-- [ ] data export to file
-- [ ] system control (start, stop, change parameters etc.)
+- [ ] simple command interface via raw text input
