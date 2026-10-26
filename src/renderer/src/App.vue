@@ -1,10 +1,8 @@
 <script setup>
 import Versions from './components/Versions.vue'
-import WbConn from './components/WbConn.vue';
-
-// const ipcHandle = () => window.electron.ipcRenderer.send('ping')
+import ConnectionPanel from './components/ConnectionPanel.vue';
 </script>
 
 <template>
-    <WbConn />
+    <ConnectionPanel />
 </template>
