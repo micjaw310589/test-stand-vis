@@ -6,7 +6,6 @@ export default class WebSocketClient {
         this.isConnected = false
         this.isConnecting = false
         this.isErr = false
-        this.msgErr = ''
     }
 
     connect(ip, port) {
@@ -27,7 +26,6 @@ export default class WebSocketClient {
 
             this.isErr = true
             this.isConnecting = false
-            this.msgErr = error
         }
 
         this.socket.onopen = () => {
@@ -36,6 +34,7 @@ export default class WebSocketClient {
 
             this.isConnected = true
             this.isConnecting = false
+            this.isErr = false
         }
 
         this.socket.onclose = () => {
@@ -45,6 +44,7 @@ export default class WebSocketClient {
             this.isConnected = false
             this.isConnecting = false
             this.serverUrl = ''
+            this.isErr = false
         }
 
         this.socket.onmessage = (event) => {
