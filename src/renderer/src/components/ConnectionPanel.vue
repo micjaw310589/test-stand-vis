@@ -1,12 +1,23 @@
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import WebSocketClient from '../services/websocketClient.js'
 
 const client = reactive(new WebSocketClient())
 
+const savedIp = localStorage.getItem('serverIp') || ''
+const savedPort = localStorage.getItem('serverPort') || ''
+
 const connColor = ref('red')
-const ip = ref(null)
-const port = ref(null)
+const ip = ref(savedIp)
+const port = ref(savedPort)
+
+watch(ip, (newIp) => {
+    localStorage.setItem('serverIp', newIp)
+})
+
+watch(port, (newPort) => {
+    localStorage.setItem('serverPort', newPort)
+})
 
 function connectionState() {
     if (client.isConnecting) {
@@ -26,8 +37,10 @@ function connectionState() {
 
 <template>
     <div>
-        <label for="ip-input">IP: </label><input v-model="ip" name="ip-input" type="text"> <br />
-        <label for="port-input">Port: </label><input v-model="port" name="port-input" type="number" min="1" max="65535">
+        <label>IP: </label>
+        <input v-model="ip" type="text"> <br />
+        <label>Port: </label>
+        <input v-model="port" type="number" min="1" max="65535">
         <div :style="{color: connColor}">
             {{ connectionState() }}
         </div>
