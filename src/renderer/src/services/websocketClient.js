@@ -26,6 +26,9 @@ export default class WebSocketClient {
 
             this.isErr = true
             this.isConnecting = false
+            setTimeout(() => {
+                this.isErr = false
+            }, 4000)
         }
 
         this.socket.onopen = () => {

@@ -22,14 +22,6 @@ function connectionState() {
         return 'Disconnected'
     }
 }
-
-function errorState() {
-    if (!(client.isErr)) {
-        return
-    }
-
-    return 'Couldn\'t connect to the server'
-}
 </script>
 
 <template>
