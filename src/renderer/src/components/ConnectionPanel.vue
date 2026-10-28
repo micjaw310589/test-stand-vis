@@ -1,8 +1,6 @@
 <script setup>
-import { ref, reactive, watch } from 'vue'
-import ConnectionHandler from '../services/ConnectionHandler.js'
-
-const client = reactive(new ConnectionHandler())
+import { ref, watch } from 'vue'
+import { client } from '../services/client'
 
 const savedIp = localStorage.getItem('serverIp') || ''
 const savedPort = localStorage.getItem('serverPort') || ''

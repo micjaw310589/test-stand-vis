@@ -1,9 +1,11 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
+import * as dataStore from '../store/chartDataStore'
 
 let chart = null
 const chartDom = ref(null)
+let refreshInterval = null;
 
 onMounted(() => {
     chart = echarts.init(chartDom.value)
@@ -11,7 +13,7 @@ onMounted(() => {
     const config = {
         animation: false,
         xAxis: {
-            type: 'value'
+            type: 'category'
         },
         yAxis: {
             type: 'value'
@@ -27,11 +29,23 @@ onMounted(() => {
     }
 
     chart.setOption(config)
+
+    refreshInterval = setInterval(() => {
+        chart.setOption({
+            series: [{
+                data: dataStore.force1_ch1_0x21
+            }]
+        })
+    }, 250);
 })
 
 onUnmounted(() => {
     if (chart != null) {
-        chart.dispose()
+        chart.dispose();
+    }
+
+    if (refreshInterval) {
+        clearInterval(refreshInterval);
     }
 })
 
