@@ -1,8 +1,8 @@
 <script setup>
 import { ref, reactive, watch } from 'vue'
-import WebSocketClient from '../services/websocketClient.js'
+import ConnectionHandler from '../services/ConnectionHandler.js'
 
-const client = reactive(new WebSocketClient())
+const client = reactive(new ConnectionHandler())
 
 const savedIp = localStorage.getItem('serverIp') || ''
 const savedPort = localStorage.getItem('serverPort') || ''

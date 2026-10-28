@@ -1,7 +1,13 @@
-export const rawDataBuffer = [];
+import { parseData } from "../store/chartDataStore";
 
-export default class WebSocketClient {
+const rawDataBuffer = [];
+
+export default class ConnectionHandler {
+
+  static DATA_SEND_INTERVAL_MS = 250;
+
   constructor() {
+    this.BUFFER_LIMIT = 1;
     this.serverUrl = "";
     this.socket = null;
     this.isConnected = false;
@@ -52,6 +58,11 @@ export default class WebSocketClient {
     this.socket.onmessage = (event) => {
       console.log("Received:", event.data);
       rawDataBuffer.push(event.data);
+
+      if (rawDataBuffer.length >= this.BUFFER_LIMIT) {
+        parseData(rawDataBuffer);
+        rawDataBuffer.length = 0; // clear buffer
+      }
     };
   }
 
@@ -68,6 +79,14 @@ export default class WebSocketClient {
       // ??? display send confirmation in UI ???
     } else {
       // display failure info in UI
+    }
+  }
+  
+  setBufferDrainInterval(miliseconds) {
+    this.BUFFER_LIMIT = Math.floor(miliseconds / ConnectionHandler.DATA_SEND_INTERVAL_MS);
+
+    if (this.BUFFER_LIMIT < 1) {
+      this.BUFFER_LIMIT = 1;
     }
   }
 }

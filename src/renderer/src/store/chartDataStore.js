@@ -1,7 +1,3 @@
-import WebSocketClient from '../models/websocketClient.js'
-import { rawDataBuffer } from '../models/websocketClient.js'
-
-
 export const thermo_ch1_0x11 = [];
 export const thermo_ch2_0x12 = [];
 export const thermo_ch3_0x13 = [];
@@ -17,16 +13,16 @@ export const internal_adc_ch1_0x41 = [];
 export const internal_adc_ch2_0x42 = [];
 export const internal_adc_ch3_0x43 = [];
 
-export function parseData(){
+export function parseData(buffer){
 
-  if (rawDataBuffer.length < 1) {
+  if (buffer.length < 1) {
     return;
   }
 
-  for (const data in rawDataBuffer) {
+  for (const data of buffer) {
 
     const recordArr = data.split(' ');
-    if (recordArr > 1) {
+    if (recordArr.length > 1) {
       recordArr.splice(0, 1);   // remove 'DATA'
     }
 
@@ -35,7 +31,7 @@ export function parseData(){
 
     // create array with values only
     const dataArr = []
-    for (const record in recordArr) {
+    for (const record of recordArr) {
       dataArr.push(record.split('=')[1]);
     }
 
