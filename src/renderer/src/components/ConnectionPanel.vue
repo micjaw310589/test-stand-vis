@@ -36,34 +36,58 @@ function connectionState() {
 </script>
 
 <template>
-    <div class="connection-panel">
-        <div class="input-group">
-            <label>IP:</label>
-            <input v-model="ip" type="text" placeholder="127.0.0.1">
-        </div>
-        
-        <div class="input-group">
-            <label>Port:</label>
-            <input v-model="port" type="number" min="1" max="65535" placeholder="5001">
-        </div>
-        
-        <div class="status-indicator" :style="{ color: connColor }">
-            {{ connectionState() }}
-        </div>
-        
-        <div class="button-group">
-            <button class="btn btn-connect" @click="client.connect(ip, port)" :disabled="client.isConnected || client.isConnecting">
-                Connect
-            </button>
-            <button class="btn btn-disconnect" @click="client.disconnect" :disabled="!client.isConnected || client.isConnecting">
-                Disconnect
-            </button>
-        </div>
-        
-        <div v-if="client.isErr" class="error-box">
-            Couldn't connect to the server
-        </div>
+  <div class="connection-panel">
+    <div class="input-group">
+      <label>IP:</label>
+      <input
+        v-model="ip"
+        type="text"
+        placeholder="127.0.0.1"
+      >
     </div>
+        
+    <div class="input-group">
+      <label>Port:</label>
+      <input
+        v-model="port"
+        type="number"
+        min="1"
+        max="65535"
+        placeholder="5001"
+      >
+    </div>
+        
+    <div
+      class="status-indicator"
+      :style="{ color: connColor }"
+    >
+      {{ connectionState() }}
+    </div>
+        
+    <div class="button-group">
+      <button
+        class="btn btn-connect"
+        :disabled="client.isConnected || client.isConnecting"
+        @click="client.connect(ip, port)"
+      >
+        Connect
+      </button>
+      <button
+        class="btn btn-disconnect"
+        :disabled="!client.isConnected || client.isConnecting"
+        @click="client.disconnect"
+      >
+        Disconnect
+      </button>
+    </div>
+        
+    <div
+      v-if="client.isErr"
+      class="error-box"
+    >
+      Couldn't connect to the server
+    </div>
+  </div>
 </template>
 
 <style scoped>

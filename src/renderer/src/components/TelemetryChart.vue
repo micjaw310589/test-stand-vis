@@ -39,7 +39,10 @@ onUnmounted(() => {
 
 
 <template>
-    <div ref="chartDom" class="chart-container"></div>
+  <div
+    ref="chartDom"
+    class="chart-container"
+  />
 </template>
 
 <style scoped>

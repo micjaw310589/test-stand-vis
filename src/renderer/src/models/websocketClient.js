@@ -1,3 +1,5 @@
+export const rawDataBuffer = [];
+
 export default class WebSocketClient {
   constructor() {
     this.serverUrl = "";
@@ -32,7 +34,6 @@ export default class WebSocketClient {
 
     this.socket.onopen = () => {
       console.log("Connected:", this.socket.url);
-      // set data to display connected state in the view
 
       this.isConnected = true;
       this.isConnecting = false;
@@ -41,7 +42,6 @@ export default class WebSocketClient {
 
     this.socket.onclose = () => {
       console.log("Disconnected");
-      // set data to display disconnected state in the view
 
       this.isConnected = false;
       this.isConnecting = false;
@@ -51,7 +51,7 @@ export default class WebSocketClient {
 
     this.socket.onmessage = (event) => {
       console.log("Received:", event.data);
-      // add received data to arrays and refresh graphs
+      rawDataBuffer.push(event.data);
     };
   }
 
