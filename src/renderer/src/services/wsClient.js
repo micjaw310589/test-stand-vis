@@ -2,7 +2,7 @@ import { parseData } from "../store/chartDataStore";
 
 const rawDataBuffer = [];
 
-export default class ConnectionHandler {
+export default class WSClient {
 
   static DATA_SEND_INTERVAL_MS = 250;
 
@@ -83,7 +83,7 @@ export default class ConnectionHandler {
   }
   
   setBufferDrainInterval(miliseconds) {
-    this.BUFFER_LIMIT = Math.floor(miliseconds / ConnectionHandler.DATA_SEND_INTERVAL_MS);
+    this.BUFFER_LIMIT = Math.floor(miliseconds / WSClient.DATA_SEND_INTERVAL_MS);
 
     if (this.BUFFER_LIMIT < 1) {
       this.BUFFER_LIMIT = 1;

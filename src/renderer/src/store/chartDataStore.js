@@ -39,19 +39,19 @@ export function parseData(buffer){
       return;
     }
 
-    thermo_ch1_0x11.push(dataArr[0]);
-    thermo_ch2_0x12.push(dataArr[1]);
-    thermo_ch3_0x13.push(dataArr[2]);
-    force1_ch1_0x21.push(dataArr[3]);
-    force1_ch2_0x22.push(dataArr[4]);
-    force1_ch3_0x23.push(dataArr[5]);
-    force1_ch4_0x24.push(dataArr[6]);
-    force2_ch5_0x31.push(dataArr[7]);
-    force2_ch6_0x32.push(dataArr[8]);
-    force2_ch7_0x33.push(dataArr[9]);
-    force2_ch8_0x34.push(dataArr[10]);
-    internal_adc_ch1_0x41.push(dataArr[11]);
-    internal_adc_ch2_0x42.push(dataArr[12]);
-    internal_adc_ch3_0x43.push(dataArr[13]);
+    thermo_ch1_0x11.push(parseInt(dataArr[0], 16));
+    thermo_ch2_0x12.push(parseInt(dataArr[1], 16));
+    thermo_ch3_0x13.push(parseInt(dataArr[2], 16));
+    force1_ch1_0x21.push(parseInt(dataArr[3], 16));
+    force1_ch2_0x22.push(parseInt(dataArr[4], 16));
+    force1_ch3_0x23.push(parseInt(dataArr[5], 16));
+    force1_ch4_0x24.push(parseInt(dataArr[6], 16));
+    force2_ch5_0x31.push(parseInt(dataArr[7], 16));
+    force2_ch6_0x32.push(parseInt(dataArr[8], 16));
+    force2_ch7_0x33.push(parseInt(dataArr[9], 16));
+    force2_ch8_0x34.push(parseInt(dataArr[10], 16));
+    internal_adc_ch1_0x41.push(parseInt(dataArr[11], 16));
+    internal_adc_ch2_0x42.push(parseInt(dataArr[12], 16));
+    internal_adc_ch3_0x43.push(parseInt(dataArr[13], 16));
   }
 }

@@ -33,7 +33,7 @@ onMounted(() => {
     refreshInterval = setInterval(() => {
         chart.setOption({
             series: [{
-                data: dataStore.force1_ch1_0x21
+                data: dataStore.force1_ch1_0x21,
             }]
         })
     }, 250);

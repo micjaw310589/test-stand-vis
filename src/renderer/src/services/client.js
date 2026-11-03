@@ -1,4 +1,4 @@
 import { reactive } from "vue";
-import ConnectionHandler from "./connectionHandler";
+import WSClient from "./wsClient";
 
-export const client = reactive(new ConnectionHandler());
+export const client = reactive(new WSClient());
