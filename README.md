@@ -9,14 +9,19 @@
     + [x] initial commit
 + [x] "hello world": make electron app display simplest page in existance
 
-- [x] connection with backend
-    - [x] create API documentation
-    - [x] check how to send and receive data
++ [x] connection with backend
+    + [x] create API documentation
+    + [x] check how to send and receive data
 
-- [x] apache echarts
-- [x] it works (it just works)
++ [x] apache echarts
++ [x] it works (it just works)
 
-- [ ]
++ [ ] implement some mega simple command send (raw text input for now)
++ [ ] add chart logic controls:
+    - [ ] probing frequency,
+    - [ ] auto x-acis and y-axis adjustment,
+    - [ ] manual x-axis scroll,
+    - [ ] y-axis and x-axis scope override,
 
-- [ ] apache echarts implementation (proof of concept)
-- [ ] simple command interface via raw text input
++ [ ] add combobox to chart - allow user to switch between what sensor data is displayed at what chart
++ [ ] copy the chart 3 times
