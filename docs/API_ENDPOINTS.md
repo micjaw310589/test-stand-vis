@@ -297,22 +297,22 @@ OWRITE -o3 l         → Set output channel 3 LOW
 
 Each record follows the format `<ID>=<HEX_VALUE>`, separated by spaces. The ID encodes the sensor type and channel number:
 
-| ID (hex) | Sensor | Channel |
-|---|---|---|
-| `0x21` | ADS1234 #1 (Force) | Channel 1 |
-| `0x22` | ADS1234 #1 (Force) | Channel 2 |
-| `0x23` | ADS1234 #1 (Force) | Channel 3 |
-| `0x24` | ADS1234 #1 (Force) | Channel 4 |
-| `0x31` | ADS1234 #2 (Force) | Channel 5 |
-| `0x32` | ADS1234 #2 (Force) | Channel 6 |
-| `0x33` | ADS1234 #2 (Force) | Channel 7 |
-| `0x34` | ADS1234 #2 (Force) | Channel 8 |
-| `0x11` | MCP9601 (Thermocouple) | Channel 1 |
-| `0x12` | MCP9601 (Thermocouple) | Channel 2 |
-| `0x13` | MCP9601 (Thermocouple) | Channel 3 |
-| `0x41` | Internal ADC | Channel 1 |
-| `0x42` | Internal ADC | Channel 2 |
-| `0x43` | Internal ADC | Channel 3 |
+| ID (hex) | Sensor                 | Channel   |
+| -------- | ---------------------- | --------- |
+| `0x21`   | ADS1234 #1 (Force)     | Channel 1 |
+| `0x22`   | ADS1234 #1 (Force)     | Channel 2 |
+| `0x23`   | ADS1234 #1 (Force)     | Channel 3 |
+| `0x24`   | ADS1234 #1 (Force)     | Channel 4 |
+| `0x31`   | ADS1234 #2 (Force)     | Channel 5 |
+| `0x32`   | ADS1234 #2 (Force)     | Channel 6 |
+| `0x33`   | ADS1234 #2 (Force)     | Channel 7 |
+| `0x34`   | ADS1234 #2 (Force)     | Channel 8 |
+| `0x11`   | MCP9601 (Thermocouple) | Channel 1 |
+| `0x12`   | MCP9601 (Thermocouple) | Channel 2 |
+| `0x13`   | MCP9601 (Thermocouple) | Channel 3 |
+| `0x41`   | Internal ADC           | Channel 1 |
+| `0x42`   | Internal ADC           | Channel 2 |
+| `0x43`   | Internal ADC           | Channel 3 |
 
 > **Note:** When `ANGULAR_CONTROL_APP` is defined (default), DATA frames are wrapped in double quotes: `"DATA ... "`. Client-sent commands also have a leading `"` stripped before parsing.
 
