@@ -169,3 +169,28 @@ code {
     display: none;
   }
 }
+
+/* Główny kontener na całą stronę */
+.dashboard-layout {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Lewy pasek boczny */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+/* Prawa część ekranu */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column; 
+  min-width: 0;
+}

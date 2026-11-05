@@ -26,12 +26,12 @@
 
 ### 1.2 `GET /download` — File Download Site
 
-| Property | Value |
-|---|---|
-| **URI** | `/download` |
-| **Method** | `GET` |
-| **Handler** | `download_site_handle` |
-| **Source** | [WEB_server.c:201-239](file:///home/reddiusz/Projects/Repos/teststand_firmware/main/WEB_server.c#L201-L239) |
+| Property    | Value                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------- |
+| **URI**     | `/download`                                                                                                 |
+| **Method**  | `GET`                                                                                                       |
+| **Handler** | `download_site_handle`                                                                                      |
+| **Source**  | [WEB_server.c:201-239](file:///home/reddiusz/Projects/Repos/teststand_firmware/main/WEB_server.c#L201-L239) |
 
 **Purpose:** Returns an HTML page listing all files stored on the SD card (`/sdcard` mount point). Each file entry includes a download link pointing to `/fileserver/<filename>`. Directories are skipped. Limited to a maximum of **32 files** (`SD_MAX_FILE_NUM`).
 
@@ -123,12 +123,12 @@ The firmware operates in a state machine with four modes. Many commands are rest
 
 #### Modifier types
 
-| Modifier | Channels | Argument | Description |
-|---|---|---|---|
-| `-f1` … `-f8` | Force (ADS1234) ch 1–8 | `y` / `n` | Enable/disable force measurement channel |
-| `-t1` … `-t3` | Thermocouple (MCP9601) ch 1–3 | `y` / `n` | Enable/disable temperature channel |
-| `-a1` … `-a2` | Internal ADC ch 1–2 | `y` / `n` | Enable/disable internal ADC channel |
-| `-o1` … `-o3` | Output ch 1–3 | integer (ms) | Set output channel pulse period parameter (in milliseconds, stored internally as µs) |
+| Modifier      | Channels                      | Argument     | Description                                                                          |
+| ------------- | ----------------------------- | ------------ | ------------------------------------------------------------------------------------ |
+| `-f1` … `-f8` | Force (ADS1234) ch 1–8        | `y` / `n`    | Enable/disable force measurement channel                                             |
+| `-t1` … `-t3` | Thermocouple (MCP9601) ch 1–3 | `y` / `n`    | Enable/disable temperature channel                                                   |
+| `-a1` … `-a2` | Internal ADC ch 1–2           | `y` / `n`    | Enable/disable internal ADC channel                                                  |
+| `-o1` … `-o3` | Output ch 1–3                 | integer (ms) | Set output channel pulse period parameter (in milliseconds, stored internally as µs) |
 
 **Examples:**
 ```

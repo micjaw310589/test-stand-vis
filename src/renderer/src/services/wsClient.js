@@ -76,9 +76,11 @@ export default class WSClient {
     if (this.socket && this.socket.readyState === WebSocket.OPEN) {
       this.socket.send(command);
       console.log("Sent command:", command);
-      // ??? display send confirmation in UI ???
-    } else {
-      // display failure info in UI
+
+      return true;
+    }
+    else {
+      return false;
     }
   }
   
