@@ -64,12 +64,12 @@ Responses are returned as text frames. On success, the response is `"CMD OK"` un
 
 The firmware operates in a state machine with four modes. Many commands are restricted to a specific mode:
 
-| Mode | Code | Description |
-|---|---|---|
-| **SETUP** | `0x10` | Initial configuration mode — most commands only work here |
-| **RUN** | `0x20` | Active data acquisition in progress |
-| **POSTRUN** | `0x40` | Acquisition complete, data being finalized |
-| **DATA_READ** | `0x80` | Data available for download |
+| Mode          | Code   | Description                                               |
+| ------------- | ------ | --------------------------------------------------------- |
+| **SETUP**     | `0x10` | Initial configuration mode — most commands only work here |
+| **RUN**       | `0x20` | Active data acquisition in progress                       |
+| **POSTRUN**   | `0x40` | Acquisition complete, data being finalized                |
+| **DATA_READ** | `0x80` | Data available for download                               |
 
 ---
 
@@ -320,17 +320,17 @@ Each record follows the format `<ID>=<HEX_VALUE>`, separated by spaces. The ID e
 
 ## 4. Error Responses Reference
 
-| Error Response | Meaning |
-|---|---|
-| `ERR Command-key-word-not-matched` | Command keyword not recognized |
-| `ERR Command-must-not-contain-argument` | Unexpected argument provided |
-| `ERR Command-require-argument` | Required argument missing |
-| `ERR Command-must-not-contain-modyfire` | Unexpected modifier provided |
-| `ERR Command-require-modyfire` | Required modifier missing |
-| `ERR Invalid-Argument` | Argument value not valid |
-| `ERR Invalid-Modyfire` | Modifier value not valid |
-| `ERR Command-use-ouside-of-proper-mode` | Command used in wrong operating mode |
-| `ERR File-creation-failed` | Log file could not be created on SD card |
+| Error Response                                                      | Meaning                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------ |
+| `ERR Command-key-word-not-matched`                                  | Command keyword not recognized                   |
+| `ERR Command-must-not-contain-argument`                             | Unexpected argument provided                     |
+| `ERR Command-require-argument`                                      | Required argument missing                        |
+| `ERR Command-must-not-contain-modyfire`                             | Unexpected modifier provided                     |
+| `ERR Command-require-modyfire`                                      | Required modifier missing                        |
+| `ERR Invalid-Argument`                                              | Argument value not valid                         |
+| `ERR Invalid-Modyfire`                                              | Modifier value not valid                         |
+| `ERR Command-use-ouside-of-proper-mode`                             | Command used in wrong operating mode             |
+| `ERR File-creation-failed`                                          | Log file could not be created on SD card         |
 | `ERR Command-start-require-exsistence-of-log-file-use-FILE-command` | `START` called without creating a log file first |
-| `ERR Invalid-output-channel-mode` | `OWRITE` used on a channel not in API mode |
-| `ERR Unknown-error` | Unspecified internal error |
+| `ERR Invalid-output-channel-mode`                                   | `OWRITE` used on a channel not in API mode       |
+| `ERR Unknown-error`                                                 | Unspecified internal error                       |
