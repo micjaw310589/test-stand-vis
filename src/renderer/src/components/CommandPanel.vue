@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { client } from '../services/client';
+import { client } from '../store/client';
 
 const commandContent = ref('');
 const isSuccess = ref(null);

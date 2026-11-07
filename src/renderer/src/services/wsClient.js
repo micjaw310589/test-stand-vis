@@ -4,35 +4,21 @@ const rawDataBuffer = [];
 
 export default class WSClient {
 
-  static DATA_SEND_INTERVAL_MS = 250;
-
   constructor() {
-    this.BUFFER_LIMIT = 1;
     this.serverUrl = "";
     this.socket = null;
     this.isConnected = false;
     this.isConnecting = false;
     this.isErr = false;
-  }
 
-  connect(ip, port) {
-    if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
-      return;
-    }
-
-    if (ip == null || port == null) {
-      return;
-    }
-
-    this.serverUrl = "ws://" + ip + ":" + port + "/ws";
-    this.socket = new WebSocket(this.serverUrl);
-    this.isConnecting = true;
-
-    this.socket.onerror = (error) => {
+      this.socket.onerror = (error) => {
       console.log("ERR:", error);
 
       this.isErr = true;
       this.isConnecting = false;
+
+      // TODO: this must change
+      // timing out on error message shouldn't be up to ws client
       setTimeout(() => {
         this.isErr = false;
       }, 4000);
@@ -57,13 +43,25 @@ export default class WSClient {
 
     this.socket.onmessage = (event) => {
       console.log("Received:", event.data);
-      rawDataBuffer.push(event.data);
 
-      if (rawDataBuffer.length >= this.BUFFER_LIMIT) {
-        parseData(rawDataBuffer);
-        rawDataBuffer.length = 0; // clear buffer
-      }
+      rawDataBuffer.push(event.data);
+      parseData(rawDataBuffer);
     };
+  }
+
+  connect(ip, port) {
+    if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
+      return;
+    }
+
+    if (ip === null || ip === '' ||
+        port === null || port === '') {
+      return;
+    }
+
+    this.serverUrl = "ws://" + ip + ":" + port + "/ws";
+    this.socket = new WebSocket(this.serverUrl);
+    this.isConnecting = true;
   }
 
   disconnect() {
@@ -79,16 +77,6 @@ export default class WSClient {
 
       return true;
     }
-    else {
-      return false;
-    }
-  }
-  
-  setBufferDrainInterval(miliseconds) {
-    this.BUFFER_LIMIT = Math.floor(miliseconds / WSClient.DATA_SEND_INTERVAL_MS);
-
-    if (this.BUFFER_LIMIT < 1) {
-      this.BUFFER_LIMIT = 1;
-    }
+    return false;
   }
 }

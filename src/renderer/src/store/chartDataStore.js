@@ -53,5 +53,7 @@ export function parseData(buffer){
     internal_adc_ch1_0x41.push(parseInt(dataArr[11], 16));
     internal_adc_ch2_0x42.push(parseInt(dataArr[12], 16));
     internal_adc_ch3_0x43.push(parseInt(dataArr[13], 16));
+
+    buffer.length = 0;
   }
 }
