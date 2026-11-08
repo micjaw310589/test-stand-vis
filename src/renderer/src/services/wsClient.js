@@ -10,8 +10,23 @@ export default class WSClient {
     this.isConnected = false;
     this.isConnecting = false;
     this.isErr = false;
+  }
 
-      this.socket.onerror = (error) => {
+  connect(ip, port) {
+    if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
+      return;
+    }
+
+    if (ip === null || ip === '' ||
+        port === null || port === '') {
+      return;
+    }
+
+    this.serverUrl = "ws://" + ip + ":" + port + "/ws";
+    this.socket = new WebSocket(this.serverUrl);
+    this.isConnecting = true;
+
+    this.socket.onerror = (error) => {
       console.log("ERR:", error);
 
       this.isErr = true;
@@ -47,21 +62,7 @@ export default class WSClient {
       rawDataBuffer.push(event.data);
       parseData(rawDataBuffer);
     };
-  }
 
-  connect(ip, port) {
-    if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
-      return;
-    }
-
-    if (ip === null || ip === '' ||
-        port === null || port === '') {
-      return;
-    }
-
-    this.serverUrl = "ws://" + ip + ":" + port + "/ws";
-    this.socket = new WebSocket(this.serverUrl);
-    this.isConnecting = true;
   }
 
   disconnect() {

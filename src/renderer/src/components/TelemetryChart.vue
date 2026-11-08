@@ -3,8 +3,10 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 import * as dataStore from '../store/chartDataStore'
 
-let chart = null
-const chartDom = ref(null)
+const props = defineProps(['dataset']);
+
+let chart = null;
+const chartDom = ref(null);
 let refreshInterval = null;
 
 onMounted(() => {
@@ -33,7 +35,7 @@ onMounted(() => {
     refreshInterval = setInterval(() => {
         chart.setOption({
             series: [{
-                data: dataStore.force1_ch1_0x21,
+                data: props.dataset
             }]
         })
     }, 250);
