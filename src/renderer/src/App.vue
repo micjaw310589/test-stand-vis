@@ -15,9 +15,6 @@ import * as dataStore from './store/chartDataStore.js'
 
     <div class="main-content">
       <TelemetryChart :dataset="dataStore.thermo_ch1_0x11" />
-      <TelemetryChart :dataset="dataStore.thermo_ch2_0x12" />
-      <TelemetryChart :dataset="dataStore.force1_ch1_0x21" />
-      <TelemetryChart :dataset="dataStore.force1_ch2_0x22" />
     </div>
   </div>
 </template>

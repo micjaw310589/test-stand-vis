@@ -1,16 +1,14 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
-import * as dataStore from '../store/chartDataStore'
 
 const props = defineProps(['dataset']);
 
 let chart = null;
 const chartDom = ref(null);
-let refreshInterval = null;
 
 onMounted(() => {
-    chart = echarts.init(chartDom.value)
+    chart = echarts.init(chartDom.value);
 
     const config = {
         animation: false,
@@ -30,26 +28,24 @@ onMounted(() => {
         ]
     }
 
-    chart.setOption(config)
+    chart.setOption(config);
+});
 
-    refreshInterval = setInterval(() => {
+watch(() => props.dataset, (newData) => {
+    if (chart) {
         chart.setOption({
             series: [{
-                data: props.dataset
+                data: [...newData]
             }]
         })
-    }, 250);
-})
+    }
+}, { deep: true });
 
 onUnmounted(() => {
     if (chart != null) {
         chart.dispose();
     }
-
-    if (refreshInterval) {
-        clearInterval(refreshInterval);
-    }
-})
+});
 
 </script>
 
