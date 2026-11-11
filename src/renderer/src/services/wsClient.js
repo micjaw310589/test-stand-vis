@@ -1,5 +1,3 @@
-import { parseData } from "../store/chartDataStore";
-
 const rawDataBuffer = [];
 
 export default class WSClient {
