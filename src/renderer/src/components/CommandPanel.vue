@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import { client } from '../store/client';
+import { client } from '../store/chartService';
 
 const commandContent = ref('');
 const isSuccess = ref(null);
