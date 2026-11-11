@@ -4,12 +4,15 @@ const rawDataBuffer = [];
 
 export default class WSClient {
 
-  constructor() {
+  constructor(onErrorCallback, onDataReceiveCallback) {
     this.serverUrl = "";
     this.socket = null;
     this.isConnected = false;
     this.isConnecting = false;
     this.isErr = false;
+
+    this.onErrorCallback = onErrorCallback;
+    this.onDataReceiveCallback = onDataReceiveCallback;
   }
 
   connect(ip, port) {
@@ -32,11 +35,7 @@ export default class WSClient {
       this.isErr = true;
       this.isConnecting = false;
 
-      // TODO: this must change
-      // timing out on error message shouldn't be up to ws client
-      setTimeout(() => {
-        this.isErr = false;
-      }, 4000);
+      this.onErrorCallback(error);
     };
 
     this.socket.onopen = () => {
@@ -60,9 +59,8 @@ export default class WSClient {
       console.log("Received:", event.data);
 
       rawDataBuffer.push(event.data);
-      parseData(rawDataBuffer);
+      this.onDataReceiveCallback();
     };
-
   }
 
   disconnect() {
