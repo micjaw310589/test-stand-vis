@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { client } from '../store/chartService'
+import { client } from '../services/chartService'
 
 const savedIp = localStorage.getItem('serverIp') || ''
 const savedPort = localStorage.getItem('serverPort') || ''
