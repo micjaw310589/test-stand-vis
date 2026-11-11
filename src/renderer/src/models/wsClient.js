@@ -57,7 +57,7 @@ export default class WSClient {
       console.log("Received:", event.data);
 
       rawDataBuffer.push(event.data);
-      this.onDataReceiveCallback();
+      this.onDataReceiveCallback(rawDataBuffer);
     };
   }
 
