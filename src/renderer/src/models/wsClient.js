@@ -55,7 +55,7 @@ export default class WSClient {
     };
 
     this.socket.onmessage = (event) => {
-      console.log("Received:", event.data);
+      // console.log("Received:", event.data);
 
       rawDataBuffer.push(event.data);
       this.onDataReceiveCallback(rawDataBuffer);

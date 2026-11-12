@@ -9,43 +9,66 @@ let chart = null;
 const chartDom = ref(null);
 
 onMounted(() => {
-    chart = echarts.init(chartDom.value);
+	chart = echarts.init(chartDom.value);
 
-    const config = {
-        animation: false,
-        xAxis: {
-            type: 'category'
-        },
-        yAxis: {
-            type: 'value'
-        },
-        series: [
-            {
-                name: 'Thrust',
-                type: 'line',
-                showSymbol: false,
-                data: []
-            }
-        ]
-    }
+	const config = {
+		animation: false,
+		xAxis: {
+			type: 'category'
+		},
+		yAxis: {
+			type: 'value'
+		},
+		series: [
+			{
+				type: 'line',
+				showSymbol: false,
+				data: []
+			}
+		]
+	}
 
-    chart.setOption(config);
+	chart.setOption(config);
 });
 
-watch(() => props.dataset, (newData) => {
-    if (chart) {
-        chart.setOption({
-            series: [{
-                data: [...newData]
-            }]
-        })
-    }
+watch(() => props.dataset, (newData, oldData) => {
+	if (!chart) {
+		return;
+	}
+
+	if (newData !== oldData) {
+		console.log("Changed chart binding to new dataset");
+
+		chart.clear();
+		chart.setOption({
+			animation: false,
+			xAxis: {
+				type: 'category'
+			},
+			yAxis: {
+				type: 'value'
+			},
+			series: [{
+				type: 'line',
+				showSymbol: false,
+				data: newData // Przypisanie świeżo wybranej tablicy
+			}]
+		}, true);
+	}
+	else {
+		chart.setOption({
+			series: [{
+					data: [...newData]
+			}]
+		});
+	}
+
 }, { deep: true });
 
 onUnmounted(() => {
-    if (chart != null) {
-        chart.dispose();
-    }
+	if (chart != null) {
+		chart.dispose();
+	}
 });
 
 </script>

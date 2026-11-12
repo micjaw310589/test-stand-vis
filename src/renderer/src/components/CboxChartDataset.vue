@@ -6,7 +6,10 @@ import { datasetsDict, selectedDataset } from '../services/chartService';
 <template>
 
   <select id="set-chart-dataset" v-model="selectedDataset">
-    <option v-for="key in Array.from(datasetsDict.keys())" :value="datasetsDict.get(key)">
+    <option 
+      v-for="[key, datasetArray] in datasetsDict" 
+      :key="key" 
+      :value="datasetArray">
       {{ key }}
     </option>
   </select>

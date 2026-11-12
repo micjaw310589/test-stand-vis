@@ -2,8 +2,7 @@
 import CommandPanel from './components/CommandPanel.vue';
 import ConnectionPanel from './components/ConnectionPanel.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
-
-import * as dataStore from './store/chartDataStore.js'
+import { selectedDataset } from './services/chartService.js';
 </script>
 
 <template>
@@ -14,7 +13,7 @@ import * as dataStore from './store/chartDataStore.js'
     </div>
 
     <div class="main-content">
-      <TelemetryChart :dataset="dataStore.thermo_ch1_0x11" />
+      <TelemetryChart :dataset="selectedDataset" />
     </div>
   </div>
 </template>
