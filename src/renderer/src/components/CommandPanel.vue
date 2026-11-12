@@ -3,21 +3,26 @@ import { ref } from 'vue';
 import { client } from '../services/chartService';
 
 const commandContent = ref('');
-const isSuccess = ref(null);
+const isSent = ref(false);
 const infoColor = ref('#22c55e');
 
 function send(command) {
-	isSuccess.value = client.sendCommand(command);
+	isSent.value = client.sendCommand(command);
+
+	if (isSent.value === true) {
+		setTimeout(() => {
+			isSent.value = false;
+		}, 5000);
+	}
 }
 
 function sendState() {
-	if (isSuccess.value === true) {
-		infoColor.value = ref('#22c55e');
+	if (isSent.value === true) {
+		infoColor.value = '#22c55e';
 		return 'Command Sent!';
 	}
 	else {
-		infoColor.value = ref('#ef4444');
-		return 'Failed to send command.'
+		return '';
 	}
 }
 </script>
@@ -34,7 +39,7 @@ function sendState() {
     </div>
 
     <div 
-      v-if="isSuccess !== null"
+      v-if="isSent !== false"
       class="status-indicator"
       :style="{ color: infoColor }"
 			>
