@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
+import CboxChartDataset from './CboxChartDataset.vue';
 
 const props = defineProps(['dataset']);
 
@@ -51,6 +52,7 @@ onUnmounted(() => {
 
 
 <template>
+	<CboxChartDataset />
   <div
     ref="chartDom"
     class="chart-container"
