@@ -3,8 +3,6 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
 import CboxChartDataset from './CboxChartDataset.vue';
 
-// const props = defineProps(['dataset']);
-
 let chart = null;
 const chartDom = ref(null);
 
