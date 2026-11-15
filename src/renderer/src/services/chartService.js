@@ -22,5 +22,3 @@ export const datasetsDict = new Map([
   ["ADC_ch2", dataStore.internal_adc_ch2_0x42],
   ["ADC_ch3", dataStore.internal_adc_ch3_0x43],
 ]);   // datasets dih 🥀
-
-export const selectedDataset = ref(datasetsDict.get("Force1_ch1"));

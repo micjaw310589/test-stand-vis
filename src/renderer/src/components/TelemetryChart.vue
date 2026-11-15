@@ -3,10 +3,12 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
 import CboxChartDataset from './CboxChartDataset.vue';
 
-const props = defineProps(['dataset']);
+// const props = defineProps(['dataset']);
 
 let chart = null;
 const chartDom = ref(null);
+
+const dataset = ref([]);
 
 onMounted(() => {
 	chart = echarts.init(chartDom.value);
@@ -31,7 +33,7 @@ onMounted(() => {
 	chart.setOption(config);
 });
 
-watch(() => props.dataset, (newData, oldData) => {
+watch(dataset, (newData, oldData) => {
 	if (!chart) {
 		return;
 	}
@@ -58,7 +60,7 @@ watch(() => props.dataset, (newData, oldData) => {
 	else {
 		chart.setOption({
 			series: [{
-					data: [...newData]
+				data: [...newData]
 			}]
 		});
 	}
@@ -75,7 +77,7 @@ onUnmounted(() => {
 
 
 <template>
-	<CboxChartDataset />
+	<CboxChartDataset @selectedDataset="(arr) => dataset = arr"/>
   <div
     ref="chartDom"
     class="chart-container"
