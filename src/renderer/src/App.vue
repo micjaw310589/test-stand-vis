@@ -10,7 +10,7 @@ import HttpClient from './models/httpClient.js';
     <div class="sidebar">
       <ConnectionPanel />
       <CommandPanel />
-      <button @click="HttpClient.get('http://localhost:5001/download')"> Download files </button>
+      <button @click="HttpClient.get('http://localhost:5000/download')"> Download files </button>
     </div>
 
     <div class="main-content">
