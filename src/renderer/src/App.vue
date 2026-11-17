@@ -1,21 +1,29 @@
 <script setup>
 import CommandPanel from './components/CommandPanel.vue';
 import ConnectionPanel from './components/ConnectionPanel.vue';
-import DownloadList from './components/DownloadList.vue';
+import DownloadListButton from './components/DownloadListButton.vue';
+import DownloadListPage from './components/DownloadListPage.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
-import HttpClient from './models/httpClient.js';
+
+const currentHash = window.location.hash;
 </script>
 
 <template>
-  <div class="dashboard-layout">
-    <div class="sidebar">
-      <ConnectionPanel />
-      <CommandPanel />
-      <DownloadList />
+  <DownloadListPage v-if="currentHash === '#/download'" />
+
+  <div id="main" v-else>
+
+    <div class="dashboard-layout">
+      <div class="sidebar">
+        <ConnectionPanel />
+        <CommandPanel />
+        <DownloadListButton />
+      </div>
+
+      <div class="main-content">
+        <TelemetryChart />
+      </div>
     </div>
 
-    <div class="main-content">
-      <TelemetryChart />
-    </div>
   </div>
 </template>

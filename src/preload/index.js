@@ -3,7 +3,8 @@ import { electronAPI } from '@electron-toolkit/preload'
 
 // Custom APIs for renderer
 const api = {
-  request: (url, options) => ipcRenderer.invoke('http-request', {url, options})
+  request: (url, options) => ipcRenderer.invoke('http-request', {url, options}),
+  openWindow: (route) => ipcRenderer.invoke('open-window', route),
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

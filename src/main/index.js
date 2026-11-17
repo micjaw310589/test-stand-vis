@@ -1,7 +1,9 @@
 import { app, shell, BrowserWindow, ipcMain, net } from 'electron'
-import { join } from 'path'
+import path, { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+
+const SERVER_BASE_URL = 'http://localhost:5000';
 
 function createWindow() {
   // Create the browser window.
@@ -82,3 +84,17 @@ ipcMain.handle('http-request', async (_event, {url, options}) => {
   
   return { ok: response.ok, status: response.status, statusText: response.statusText, data};
 });
+
+ipcMain.handle('open-window', (_event, route) => {
+  const childWindow = new BrowserWindow({
+    width: 800,
+    height: 600,
+    webPreferences: {
+      preload: path.join(__dirname, '../preload/index.js'),
+      sandbox: false
+    }
+  });
+
+  const targetUrl = new URL(route, SERVER_BASE_URL).toString();
+  childWindow.loadURL(targetUrl);
+})
