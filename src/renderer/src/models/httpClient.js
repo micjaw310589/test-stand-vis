@@ -2,8 +2,12 @@ export default class HttpClient {
 
   static async get(url) {
     const response = await window.api.request(url, {method: 'GET'});
-    // console.log(response);
+    // console.log(response.data);
 
-    return response;
+    if (!response.ok) {
+      return { status: response.status, statusText: response.statusText };
+    }
+    
+    return { status: response.status, statusText: response.statusText, data: response.data };
   }
 }

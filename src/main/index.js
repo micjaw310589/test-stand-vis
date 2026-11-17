@@ -79,6 +79,6 @@ ipcMain.handle('http-request', async (_event, {url, options}) => {
   const data = contentType.includes('application/json')
     ? await response.json()
     : await response.text();
-    
-  return { ok: response.ok, status: response.status, data};
+  
+  return { ok: response.ok, status: response.status, statusText: response.statusText, data};
 });
