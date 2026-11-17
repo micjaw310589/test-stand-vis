@@ -1,4 +1,4 @@
-import { reactive, ref } from "vue";
+import { reactive } from "vue";
 import WSClient from "../models/wsClient";
 import * as dataStore from "../store/chartDataStore";
 
