@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { datasetsDict } from '../services/chartService';
+import { datasetsDict } from '../../services/chartService';
 
 const emit = defineEmits(['selectedDataset']);
 const selectedDataset = ref(datasetsDict.get("Force1_ch1"));

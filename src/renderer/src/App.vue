@@ -1,7 +1,7 @@
 <script setup>
 import CommandPanel from './components/CommandPanel.vue';
 import ConnectionPanel from './components/ConnectionPanel.vue';
-import DownloadListButton from './components/DownloadListButton.vue';
+import BtnDownloadList from './components/controls/BtnDownloadList.vue';
 import DownloadListPage from './components/DownloadListPage.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
 

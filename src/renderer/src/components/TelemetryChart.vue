@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
-import CboxChartDataset from './CboxChartDataset.vue';
+import CboxChartDataset from './controls/CboxChartDataset.vue';
 
 let chart = null;
 const chartDom = ref(null);
