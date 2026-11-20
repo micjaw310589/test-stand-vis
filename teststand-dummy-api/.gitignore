@@ -1,0 +1,24 @@
+# Środowisko wirtualne (obecne w archiwum jako venv/)
+venv/
+.venv/
+env/
+
+# Pliki tymczasowe i skompilowany kod Pythona
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Środowisko i sekrety (np. klucze API, konfiguracja lokalna)
+.env
+.env.*
+
+# Cache narzędzi testowych (dla test_api.py / test_websocket.py)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Pliki systemowe i edytorów kodu
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
