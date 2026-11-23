@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { client } from '../services/chartService'
+import Button from './controls/base/Button.vue'
 
 const savedIp = localStorage.getItem('serverIp') || ''
 const savedPort = localStorage.getItem('serverPort') || ''
@@ -63,20 +64,18 @@ function connectionState() {
     </div>
         
     <div class="button-group">
-      <button
-        class="btn btn-connect"
+      <Button
         :disabled="client.isConnected || client.isConnecting"
         @click="client.connect(ip, port)"
       >
         Connect
-      </button>
-      <button
-        class="btn btn-disconnect"
+      </Button>
+      <Button
         :disabled="!client.isConnected || client.isConnecting"
-        @click="client.disconnect"
+        @click="client.disconnect()"
       >
         Disconnect
-      </button>
+      </Button>
     </div>
         
     <div

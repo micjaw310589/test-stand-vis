@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { client } from '../services/chartService';
+import Button from './controls/base/Button.vue';
 
 const commandContent = ref('');
 const isSent = ref(false);
@@ -47,12 +48,11 @@ function sendState() {
     </div>
 		
 		<div class="button-group">
-			<button
-				class="btn"
+			<Button
 				:disabled="!client.isConnected"
 				@click="send(commandContent)">
 					Send
-			</button>
+			</Button>
 		</div>
   </div>
 </template>
