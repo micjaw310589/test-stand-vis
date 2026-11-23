@@ -13,6 +13,7 @@ onMounted(() => {
 
 	const config = {
 		animation: false,
+		useUTC: true,
 		xAxis: {
 			type: 'time'
 		},
@@ -43,7 +44,10 @@ watch(dataset, (newData, oldData) => {
 		chart.setOption({
 			animation: false,
 			xAxis: {
-				type: 'category'
+				axisLabel: {
+				formatter: '{mm}:{ss}.{SSS}'
+    		},
+				type: 'time'
 			},
 			yAxis: {
 				type: 'value'

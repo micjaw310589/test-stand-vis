@@ -1,6 +1,6 @@
 import { reactive, ref } from "vue";
 
-const timeElapsed = ref(0);
+const timeElapsed = ref(250);
 
 export const thermo_ch1_0x11 = reactive([]);
 export const thermo_ch2_0x12 = reactive([]);
@@ -60,7 +60,7 @@ export function parseData(buffer){
     internal_adc_ch2_0x42.push([timeElapsed.value, dataArr[12]]);
     internal_adc_ch3_0x43.push([timeElapsed.value, dataArr[13]]);
 
-    timeElapsed.value = timeElapsed.value + 0.25;
+    timeElapsed.value = timeElapsed.value + 250;
   }
   
   buffer.length = 0;
