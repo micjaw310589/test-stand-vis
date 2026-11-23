@@ -14,7 +14,7 @@ onMounted(() => {
 	const config = {
 		animation: false,
 		xAxis: {
-			type: 'category'
+			type: 'time'
 		},
 		yAxis: {
 			type: 'value'
