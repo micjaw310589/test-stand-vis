@@ -17,7 +17,7 @@ const currentHash = window.location.hash;
       <div class="sidebar">
         <ConnectionPanel />
         <CommandPanel />
-        <DownloadListButton />
+        <BtnDownloadList />
       </div>
 
       <div class="main-content">
