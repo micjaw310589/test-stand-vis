@@ -41,7 +41,6 @@ function connectionState() {
       <input
         v-model="ip"
         type="text"
-        placeholder="127.0.0.1"
       >
     </div>
         
@@ -52,7 +51,6 @@ function connectionState() {
         type="number"
         min="1"
         max="65535"
-        placeholder="5001"
       >
     </div>
         
