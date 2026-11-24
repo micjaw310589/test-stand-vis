@@ -1,27 +1,30 @@
-import { reactive, ref } from "vue";
+import { reactive } from "vue";
+import ChartData from "../models/chartData";
 
-const timeElapsed = ref(250);
-
-export const thermo_ch1_0x11 = reactive([]);
-export const thermo_ch2_0x12 = reactive([]);
-export const thermo_ch3_0x13 = reactive([]);
-export const force1_ch1_0x21 = reactive([]);
-export const force1_ch2_0x22 = reactive([]);
-export const force1_ch3_0x23 = reactive([]);
-export const force1_ch4_0x24 = reactive([]);
-export const force2_ch5_0x31 = reactive([]);
-export const force2_ch6_0x32 = reactive([]);
-export const force2_ch7_0x33 = reactive([]);
-export const force2_ch8_0x34 = reactive([]);
-export const internal_adc_ch1_0x41 = reactive([]);
-export const internal_adc_ch2_0x42 = reactive([]);
-export const internal_adc_ch3_0x43 = reactive([]);
+export const charts = reactive({
+  thermo_ch1_0x11: new ChartData(),
+  thermo_ch2_0x12: new ChartData(),
+  thermo_ch3_0x13: new ChartData(),
+  force1_ch1_0x21: new ChartData(),
+  force1_ch2_0x22: new ChartData(),
+  force1_ch3_0x23: new ChartData(),
+  force1_ch4_0x24: new ChartData(),
+  force2_ch5_0x31: new ChartData(),
+  force2_ch6_0x32: new ChartData(),
+  force2_ch7_0x33: new ChartData(),
+  force2_ch8_0x34: new ChartData(),
+  internal_adc_ch1_0x41: new ChartData(),
+  internal_adc_ch2_0x42: new ChartData(),
+  internal_adc_ch3_0x43: new ChartData()
+});
 
 export function parseData(buffer){
 
   if (buffer.length < 1) {
     return;
   }
+
+  const chartList = Object.values(charts);
 
   for (const data of buffer) {
 
@@ -41,26 +44,14 @@ export function parseData(buffer){
       dataArr.push(val);
     }
 
-    if (dataArr.length < 14) {
+    if (dataArr.length < chartList.length) {
       continue;
     }
 
-    thermo_ch1_0x11.push([timeElapsed.value, dataArr[0]]);
-    thermo_ch2_0x12.push([timeElapsed.value, dataArr[1]]);
-    thermo_ch3_0x13.push([timeElapsed.value, dataArr[2]]);
-    force1_ch1_0x21.push([timeElapsed.value, dataArr[3]]);
-    force1_ch2_0x22.push([timeElapsed.value, dataArr[4]]);
-    force1_ch3_0x23.push([timeElapsed.value, dataArr[5]]);
-    force1_ch4_0x24.push([timeElapsed.value, dataArr[6]]);
-    force2_ch5_0x31.push([timeElapsed.value, dataArr[7]]);
-    force2_ch6_0x32.push([timeElapsed.value, dataArr[8]]);
-    force2_ch7_0x33.push([timeElapsed.value, dataArr[9]]);
-    force2_ch8_0x34.push([timeElapsed.value, dataArr[10]]);
-    internal_adc_ch1_0x41.push([timeElapsed.value, dataArr[11]]);
-    internal_adc_ch2_0x42.push([timeElapsed.value, dataArr[12]]);
-    internal_adc_ch3_0x43.push([timeElapsed.value, dataArr[13]]);
-
-    timeElapsed.value = timeElapsed.value + 250;
+    for (let i = 0; i < chartList.length; i++) {
+      chartList[i].push([chartList[i].timeElapsed, dataArr[i]]);
+      chartList[i].incrementTime();
+    }
   }
   
   buffer.length = 0;

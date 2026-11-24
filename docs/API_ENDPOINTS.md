@@ -75,14 +75,14 @@ The firmware operates in a state machine with four modes. Many commands are rest
 
 ### 2.1 `START <time_seconds>`
 
-| Property | Value |
-|---|---|
-| **Syntax** | `START <time>` |
-| **Modifier** | None |
-| **Argument** | Duration in seconds (integer, must be > 0) |
-| **Mode restriction** | SETUP only |
-| **ID Code** | `0x01` |
-| **Source** | [console.c:678-691](file:///home/reddiusz/Projects/Repos/teststand_firmware/main/console.c#L678-L691) |
+| Property             | Value                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Syntax**           | `START <time>`                                                                                        |
+| **Modifier**         | None                                                                                                  |
+| **Argument**         | Duration in seconds (integer, must be > 0)                                                            |
+| **Mode restriction** | SETUP only                                                                                            |
+| **ID Code**          | `0x01`                                                                                                |
+| **Source**           | [console.c:678-691](file:///home/reddiusz/Projects/Repos/teststand_firmware/main/console.c#L678-L691) |
 
 **Purpose:** Starts data acquisition for the specified duration. Transitions the system from SETUP to RUN mode. Requires a log file to have been previously created with the `FILE` command.
 
@@ -154,12 +154,12 @@ SET -o1 500     → Set output channel 1 parameter to 500 ms
 
 #### Modifier types
 
-| Modifier | Channels | Response |
-|---|---|---|
-| `-f1` … `-f8` | Force (ADS1234) ch 1–8 | `GET -fN y` or `GET -fN n` |
-| `-t1` … `-t3` | Thermocouple (MCP9601) ch 1–3 | `GET -tN y` or `GET -tN n` |
-| `-a1` … `-a2` | Internal ADC ch 1–2 | `GET -aN y` or `GET -aN n` |
-| `-o1` … `-o3` | Output ch 1–3 | `GET -oN <value_ms>` (parameter value in ms) |
+| Modifier      | Channels                      | Response                                     |
+| ------------- | ----------------------------- | -------------------------------------------- |
+| `-f1` … `-f8` | Force (ADS1234) ch 1–8        | `GET -fN y` or `GET -fN n`                   |
+| `-t1` … `-t3` | Thermocouple (MCP9601) ch 1–3 | `GET -tN y` or `GET -tN n`                   |
+| `-a1` … `-a2` | Internal ADC ch 1–2           | `GET -aN y` or `GET -aN n`                   |
+| `-o1` … `-o3` | Output ch 1–3                 | `GET -oN <value_ms>` (parameter value in ms) |
 
 **Examples:**
 ```

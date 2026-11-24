@@ -6,7 +6,7 @@ import CboxChartDataset from './controls/CboxChartDataset.vue';
 let chart = null;
 const chartDom = ref(null);
 const dataset = ref([]);
-const limit = ref(1);
+const limit = ref(10);
 
 onMounted(() => {
 	chart = echarts.init(chartDom.value);

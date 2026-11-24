@@ -1,24 +1,24 @@
 import { reactive } from "vue";
 import WSClient from "../models/wsClient";
-import * as dataStore from "../store/chartDataStore";
+import { charts, parseData } from "../store/chartDataStore";
 
 export const client = reactive(
-  new WSClient(dataStore.parseData)
+  new WSClient(parseData)
 );
 
 export const datasetsDict = new Map([
-  ["Force1_ch1", dataStore.force1_ch1_0x21],
-  ["Force1_ch2", dataStore.force1_ch2_0x22],
-  ["Force1_ch3", dataStore.force1_ch3_0x23],
-  ["Force1_ch4", dataStore.force1_ch4_0x24],
-  ["Force2_ch5", dataStore.force2_ch5_0x31],
-  ["Force2_ch6", dataStore.force2_ch6_0x32],
-  ["Force2_ch7", dataStore.force2_ch7_0x33],
-  ["Force2_ch8", dataStore.force2_ch8_0x34],
-  ["Thermo_ch1", dataStore.thermo_ch1_0x11],
-  ["Thermo_ch2", dataStore.thermo_ch2_0x12],
-  ["Thermo_ch3", dataStore.thermo_ch3_0x13],
-  ["ADC_ch1", dataStore.internal_adc_ch1_0x41],
-  ["ADC_ch2", dataStore.internal_adc_ch2_0x42],
-  ["ADC_ch3", dataStore.internal_adc_ch3_0x43],
+  ["Thermo_ch1", charts.thermo_ch1_0x11.data],
+  ["Thermo_ch2", charts.thermo_ch2_0x12.data],
+  ["Thermo_ch3", charts.thermo_ch3_0x13.data],
+  ["Force1_ch1", charts.force1_ch1_0x21.data],
+  ["Force1_ch2", charts.force1_ch2_0x22.data],
+  ["Force1_ch3", charts.force1_ch3_0x23.data],
+  ["Force1_ch4", charts.force1_ch4_0x24.data],
+  ["Force2_ch5", charts.force2_ch5_0x31.data],
+  ["Force2_ch6", charts.force2_ch6_0x32.data],
+  ["Force2_ch7", charts.force2_ch7_0x33.data],
+  ["Force2_ch8", charts.force2_ch8_0x34.data],
+  ["ADC_ch1",    charts.internal_adc_ch1_0x41.data],
+  ["ADC_ch2",    charts.internal_adc_ch2_0x42.data],
+  ["ADC_ch3",    charts.internal_adc_ch3_0x43.data],
 ]);   // datasets dih 🥀
