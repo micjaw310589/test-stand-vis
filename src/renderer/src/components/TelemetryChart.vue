@@ -1,124 +1,288 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import * as echarts from 'echarts'
+import { ref, onMounted, onUnmounted, watch } from 'vue';
+import * as echarts from 'echarts';
 import CboxChartDataset from './controls/CboxChartDataset.vue';
 
 let chart = null;
+let resizeObserver = null;
+
 const chartDom = ref(null);
 const dataset = ref([]);
 const limit = ref(10);
 
+const baseChartOption = {
+  animation: false,
+  useUTC: true,
+  backgroundColor: 'transparent',
+  grid: {
+    top: 20,
+    right: 20,
+    bottom: 28,
+    left: 52
+  },
+  tooltip: {
+    trigger: 'axis',
+    backgroundColor: '#27272a',
+    borderColor: '#3f3f46',
+    textStyle: {
+      color: '#f4f4f5',
+      fontSize: 12
+    }
+  },
+  xAxis: {
+    type: 'time',
+    axisLine: { lineStyle: { color: '#3f3f46' } },
+    axisTick: { lineStyle: { color: '#3f3f46' } },
+    axisLabel: {
+      color: '#a1a1aa',
+      fontSize: 11,
+      formatter: '{mm}:{ss}'
+    },
+    splitLine: {
+      show: true,
+      lineStyle: { color: '#27272a', type: 'dashed' }
+    }
+  },
+  yAxis: {
+    type: 'value',
+    axisLine: { show: true, lineStyle: { color: '#3f3f46' } },
+    axisLabel: {
+      color: '#a1a1aa',
+      fontSize: 11
+    },
+    splitLine: {
+      lineStyle: { color: '#27272a' }
+    }
+  }
+};
+
+function getZoomWindow(data) {
+  const last = data.at(-1)?.at(0) ?? 0;
+  const first = last - limit.value * 1000 < 0 ? 0 : last - limit.value * 1000;
+  return { first, last };
+}
+
 onMounted(() => {
-	chart = echarts.init(chartDom.value);
+  chart = echarts.init(chartDom.value);
 
-	const config = {
-		animation: false,
-		useUTC: true,
-		xAxis: {
-			type: 'time'
-		},
-		yAxis: {
-			type: 'value'
-		},
-		series: [
-			{
-				type: 'line',
-				showSymbol: false,
-				data: []
-			}
-		]
-	}
+  chart.setOption({
+    ...baseChartOption,
+    series: [
+      {
+        type: 'line',
+        showSymbol: false,
+        lineStyle: { color: '#3b82f6', width: 2 },
+        itemStyle: { color: '#3b82f6' },
+        areaStyle: { color: 'rgba(59, 130, 246, 0.12)' },
+        data: []
+      }
+    ]
+  });
 
-	chart.setOption(config);
+  resizeObserver = new ResizeObserver(() => {
+    chart?.resize();
+  });
+  resizeObserver.observe(chartDom.value);
 });
 
-watch(dataset, (newData, oldData) => {
-	if (!chart) {
-		return;
-	}
+watch(
+  dataset,
+  (newData, oldData) => {
+    if (!chart) return;
 
-	const last = newData.at(-1)?.at(0) ?? 0;
-	const first = (last - limit.value * 1000 < 0)
-		? 0
-		: last - limit.value * 1000;
+    const { first, last } = getZoomWindow(newData);
 
-	if (newData !== oldData) {
-		console.log("Changed chart binding to new dataset");
+    if (newData !== oldData) {
+      console.log('Changed chart binding to new dataset');
 
-		chart.clear();
-		chart.setOption({
-			animation: false,
-			useUTC: true,
-			xAxis: {
-				axisLabel: {
-					formatter: '{mm}:{ss}.{SSS}'
-    		},
-				type: 'time'
-			},
-			yAxis: {
-				type: 'value'
-			},
-			dataZoom: [
-				{
-					type: 'inside',
-					startValue: first,
-					endValue: last,
-					filterMode: 'none'
-				}
-			],
-			series: [{
-				type: 'line',
-				showSymbol: false,
-				data: newData // Assign freshly chosen dataset
-			}]
-		}, true);
-	}
-	else {
-		chart.setOption({
-			dataZoom: [
-				{
-					type: 'inside',
-					startValue: first,
-					endValue: last,
-					filterMode: 'none'
-				}
-			],
-			series: [{
-				data: [...newData]
-			}]
-		});
-	}
+      chart.clear();
+      chart.setOption(
+        {
+          ...baseChartOption,
+          dataZoom: [
+            {
+              type: 'inside',
+              startValue: first,
+              endValue: last,
+              filterMode: 'none'
+            }
+          ],
+          series: [
+            {
+              type: 'line',
+              showSymbol: false,
+              lineStyle: { color: '#3b82f6', width: 2 },
+              itemStyle: { color: '#3b82f6' },
+              data: newData
+            }
+          ]
+        },
+        true
+      );
+    } else {
+      chart.setOption({
+        dataZoom: [
+          {
+            type: 'inside',
+            startValue: first,
+            endValue: last,
+            filterMode: 'none'
+          }
+        ],
+        series: [
+          {
+            data: [...newData]
+          }
+        ]
+      });
+    }
+  },
+  { deep: true }
+);
 
-}, { deep: true });
+watch(limit, () => {
+  if (!chart || !dataset.value.length) return;
+
+  const { first, last } = getZoomWindow(dataset.value);
+  chart.setOption({
+    dataZoom: [
+      {
+        type: 'inside',
+        startValue: first,
+        endValue: last,
+        filterMode: 'none'
+      }
+    ]
+  });
+});
 
 onUnmounted(() => {
-	if (chart != null) {
-		chart.dispose();
-	}
+  resizeObserver?.disconnect();
+  if (chart != null) {
+    chart.dispose();
+  }
 });
-
 </script>
 
-
 <template>
-	<CboxChartDataset @selectedDataset="(arr) => dataset = arr"/>
-  <div
-    ref="chartDom"
-    class="chart-container"
-  />
-	<label for="limit">Limit:</label>
-	<input
-		v-model="limit"
-		name="limit"
-		type="number"
-		min="1"
-		max="20"
-	/>
+  <div class="panel telemetry-panel">
+    <div class="toolbar">
+      <div class="controls">
+        <div class="control-item">
+          <label for="set-chart-dataset">Dataset:</label>
+          <CboxChartDataset @selectedDataset="(arr) => (dataset = arr)" />
+        </div>
+
+        <div class="control-item">
+          <label for="limit">Limit [s]:</label>
+          <input
+            id="limit"
+            v-model.number="limit"
+            name="limit"
+            type="number"
+            min="1"
+            max="20"
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <div
+        ref="chartDom"
+        class="chart-container"
+      />
+    </div>
+  </div>
 </template>
 
 <style scoped>
-	.chart-container {
-			width: 100%;
-			height: 400px;
-	}
+@import '../assets/panel.css';
+
+.telemetry-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2e2e32;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a1a1aa;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-item label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.control-item input,
+.control-item :deep(select) {
+  background-color: #27272a;
+  color: #f4f4f5;
+  border: 1px solid #3f3f46;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font-size: 13px;
+  transition: border-color 0.2s;
+}
+
+.control-item :deep(select) {
+  min-width: 140px;
+}
+
+.control-item input {
+  width: 72px;
+}
+
+.control-item input:focus,
+.control-item :deep(select):focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.chart-wrapper {
+  flex: 1;
+  min-height: 0;
+  background-color: #18181b;
+  border: 1px solid #2e2e32;
+  border-radius: 2px;
+  padding: 8px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
 </style>
