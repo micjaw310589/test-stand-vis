@@ -12,18 +12,72 @@ const currentHash = window.location.hash;
   <DownloadListPage v-if="currentHash === '#/download'" />
 
   <div id="main" v-else>
-
     <div class="dashboard-layout">
       <div class="sidebar">
         <ConnectionPanel />
         <CommandPanel />
-        <BtnDownloadList />
+        <BtnDownloadList class="download-btn" />
       </div>
 
       <div class="main-content">
         <TelemetryChart />
+        <TelemetryChart />
+        <TelemetryChart />
+        <TelemetryChart />
       </div>
     </div>
-
   </div>
 </template>
+
+<style scoped>
+#main {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dashboard-layout {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar > :first-child {
+  flex-shrink: 0;
+}
+
+.download-btn {
+  margin-top: auto;
+  flex: 0 0 40px;
+  height: 40px;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Zapobiega rozpychaniu komórek siatki przez domyślne min-height kontenera wykresu */
+.main-content :deep(.telemetry-panel),
+.main-content :deep(.chart-wrapper),
+.main-content :deep(.chart-container) {
+  min-width: 0;
+  min-height: 0;
+}
+</style>
