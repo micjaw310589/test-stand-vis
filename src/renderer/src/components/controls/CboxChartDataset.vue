@@ -3,11 +3,11 @@ import { onMounted, ref } from 'vue';
 import { datasetsDict } from '../../services/chartService';
 
 const emit = defineEmits(['selectedDataset']);
-const selectedDataset = ref(datasetsDict.get("Force1_ch1"));
+const selectedKey = ref("Thermo ch. 1");
 
 function emitData() {
-  console.log("emitData called!");
-  emit('selectedDataset', selectedDataset.value);
+  const dataset = datasetsDict.get(selectedKey.value);
+  emit('selectedDataset', dataset, selectedKey.value);
 }
 
 onMounted(emitData);
@@ -17,13 +17,13 @@ onMounted(emitData);
 
   <select
     id="set-chart-dataset"
-    v-model="selectedDataset"
+    v-model="selectedKey"
     @change="emitData">
 
     <option 
-      v-for="[key, datasetArray] in datasetsDict" 
+      v-for="[key] in datasetsDict" 
       :key="key" 
-      :value="datasetArray" >
+      :value="key" >
       {{ key }}
     </option>
     

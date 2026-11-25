@@ -8,7 +8,20 @@ let resizeObserver = null;
 
 const chartDom = ref(null);
 const dataset = ref([]);
+const datasetName = ref('');
 const limit = ref(10);
+
+function getUnit(name) {
+	if (name.toLowerCase().includes('thermo')) {
+		return '[\u00B0C]';
+	}
+
+	if (name.toLowerCase().includes('force')) {
+		return '[N]';
+	}
+
+	return '';
+}
 
 const baseChartOption = {
   animation: false,
@@ -31,6 +44,9 @@ const baseChartOption = {
   },
   xAxis: {
     type: 'time',
+		name: 'Czas [mm:ss]',
+    nameLocation: 'middle',
+    nameGap: 30,
     axisLine: { lineStyle: { color: '#3f3f46' } },
     axisTick: { lineStyle: { color: '#3f3f46' } },
     axisLabel: {
@@ -45,6 +61,9 @@ const baseChartOption = {
   },
   yAxis: {
     type: 'value',
+		name: '',
+    nameLocation: 'end',
+    nameGap: 30,
     axisLine: { show: true, lineStyle: { color: '#3f3f46' } },
     axisLabel: {
       color: '#a1a1aa',
@@ -99,6 +118,9 @@ watch(
       chart.setOption(
         {
           ...baseChartOption,
+					yAxis: {
+						name: getUnit(datasetName.value),
+					},
           dataZoom: [
             {
               type: 'inside',
@@ -170,7 +192,7 @@ onUnmounted(() => {
       <div class="controls">
         <div class="control-item">
           <label for="set-chart-dataset">Dataset:</label>
-          <CboxChartDataset @selectedDataset="(arr) => (dataset = arr)" />
+          <CboxChartDataset @selectedDataset="(arr, str) => {dataset = arr; datasetName = str;}" />
         </div>
 
         <div class="control-item">
