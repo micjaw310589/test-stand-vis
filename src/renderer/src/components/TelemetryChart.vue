@@ -206,37 +206,36 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 14px;
   padding: 18px 20px;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-wrap: nowrap;
   padding-bottom: 12px;
   border-bottom: 1px solid #2e2e32;
-}
-
-.section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: #a1a1aa;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .controls {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 16px;
+  flex-shrink: 0;
 }
 
 .control-item {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .control-item label {
@@ -273,6 +272,7 @@ onUnmounted(() => {
 
 .chart-wrapper {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   background-color: #18181b;
   border: 1px solid #2e2e32;
@@ -283,6 +283,7 @@ onUnmounted(() => {
 .chart-container {
   width: 100%;
   height: 100%;
-  min-height: 300px;
+  min-width: 0;
+  min-height: 0;
 }
 </style>
