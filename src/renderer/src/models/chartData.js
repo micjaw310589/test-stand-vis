@@ -1,11 +1,10 @@
 export default class ChartData {
   _data = [];
   _interval = 250;
+  _timeElapsed = 0;
 
-  constructor(data = [], interval = 250) {
+  constructor(data = []) {
     this.data = data;
-    this.interval = interval;
-    this.timeElapsed = 0;
   }
 
   get data() {
@@ -17,20 +16,13 @@ export default class ChartData {
     this._data = data;
   }
 
-  get interval() {
-    return this._interval;
-  }
-
-  set interval(interval) {
-    if (typeof interval !== 'number' || Number.isNaN(interval) || interval < 100 || interval > 3000) {
-      return;
-    }
-    this._interval = interval;
+  get timeElapsed() {
+    return this._timeElapsed;
   }
 
   reset() {
     this._data.length = 0;
-    this.timeElapsed = 0;
+    this._timeElapsed = 0;
   }
 
   push(val) {
@@ -38,6 +30,6 @@ export default class ChartData {
   }
 
   incrementTime() {
-    this.timeElapsed += this._interval;
+    this._timeElapsed += this._interval;
   }
 }
