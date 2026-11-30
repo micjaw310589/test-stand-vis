@@ -2,6 +2,9 @@
 import { ref } from 'vue';
 import { client } from '../services/chartService';
 import Button from './controls/base/Button.vue';
+import Input from './controls/base/Input.vue';
+import CommandInput from './controls/InputCommand.vue';
+import InputCommand from './controls/InputCommand.vue';
 
 const lastCommand = ref('');
 const sendStatus = ref('idle'); // 'idle' | 'sent' | 'error'
@@ -63,12 +66,12 @@ function onChannelChange() {
     <div class="section">
       <div class="section-title">System Control</div>
       <div class="split-row">
-        <input
+        <Input
           v-model.number="duration"
           type="number"
           min="1"
           placeholder="Time [s]"
-        >
+        />
         <Button
           :disabled="!client.isConnected || !duration || duration <= 0"
           @click="send(`START ${duration}`)"
@@ -93,11 +96,11 @@ function onChannelChange() {
     <div class="section">
       <div class="section-title">Create File</div>
       <div class="split-row">
-        <input
+        <Input
           v-model="filename"
           type="text"
           placeholder="filename.txt"
-        >
+        />
         <Button
           :disabled="!client.isConnected || !filename.trim()"
           @click="send(`FILE ${filename.trim()}`)"
@@ -127,13 +130,13 @@ function onChannelChange() {
             </optgroup>
           </select>
 
-          <input
+          <Input
             v-if="channel.startsWith('o')"
             v-model.number="setValue"
             type="number"
             min="0"
             placeholder="ms"
-          >
+          />
           <select v-else v-model="setValue">
             <option value="y">y (on)</option>
             <option value="n">n (off)</option>
@@ -198,14 +201,13 @@ function onChannelChange() {
 
     <!-- Raw command input (at the bottom) -->
     <div class="section">
-      <div class="section-title" >Custom Command</div>
+      <div class="section-title">Custom Command</div>
       <form class="split-row" @submit.prevent="sendRaw">
-        <input
+        <InputCommand
           v-model="rawCommand"
           type="text"
           placeholder="COMMAND [-m] [arg]"
-          class="command-log"
-        >
+        />
         <Button
           type="submit"
           :disabled="!client.isConnected || !rawCommand.trim()"
@@ -250,25 +252,18 @@ function onChannelChange() {
   text-transform: uppercase;
 }
 
-/* Siatka 2 równych kolumn (2 comboboxy w Outputs GPIO) */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-/* Siatka 3 równych kolumn (3 przyciski w Outputs GPIO oraz System Control) */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
-/*
- * Układ 2-kolumnowy z prawą kolumną o szerokości identycznej jak 1/3 w .grid-3:
- * prawa kolumna = calc((100% - 16px) / 3), dzięki czemu Send, FILE, START, SET, GET
- * oraz OMODE mają identyczną proporcję szerokości względem kontenera.
- */
 .split-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc((100% - 16px) / 3);
@@ -287,7 +282,6 @@ function onChannelChange() {
   min-width: 0;
 }
 
-input,
 select {
   width: 100%;
   min-width: 0;
@@ -301,10 +295,18 @@ select {
   transition: border-color 0.2s;
 }
 
-input:focus,
 select:focus {
   outline: none;
   border-color: #3b82f6;
+}
+
+:deep(.input-group) {
+  margin-bottom: 0;
+}
+
+:deep(.input-group input:not(.command-input)) {
+  padding: 7px 10px;
+  font-size: 13px;
 }
 
 :deep(.btn) {
