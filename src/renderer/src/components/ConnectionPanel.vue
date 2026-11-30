@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { client } from '../services/chartService'
 import Button from './controls/base/Button.vue'
+import Input from './controls/base/Input.vue'
 
 const savedIp = localStorage.getItem('serverIp') || ''
 const savedPort = localStorage.getItem('serverPort') || ''
@@ -36,24 +37,20 @@ function connectionState() {
 
 <template>
   <div class="panel">
-    <div class="input-group">
-      <label>IP:</label>
-      <input
-        v-model="ip"
-        type="text"
-      >
-    </div>
-        
-    <div class="input-group">
-      <label>Port:</label>
-      <input
-        v-model="port"
-        type="number"
-        min="1"
-        max="65535"
-      >
-    </div>
-        
+    <Input
+      label="IP:"
+      v-model="ip"
+      type="text"
+    />
+
+    <Input
+      label="Port:"
+      v-model="port"
+      type="number"
+      min="1"
+      max="65535"
+    />
+    
     <div
       class="status-indicator"
       :style="{ color: connColor }"

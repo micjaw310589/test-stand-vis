@@ -9,38 +9,6 @@
     box-sizing: border-box;
 }
 
-.input-group {
-    display: flex;
-    align-items: center;
-    margin-bottom: 16px;
-    gap: 12px;
-}
-
-.input-group label {
-    flex: 0 0 85px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #a1a1aa;
-}
-
-.input-group input {
-    flex: 1;
-    min-width: 0;
-    box-sizing: border-box;
-    background-color: #27272a;
-    color: #f4f4f5;
-    border: 1px solid #3f3f46;
-    padding: 8px 12px;
-    border-radius: 2px;
-    font-size: 14px;
-    transition: border-color 0.2s;
-}
-
-.input-group input:focus {
-    outline: none;
-    border-color: #3b82f6;
-}
-
 .status-indicator {
     text-align: center;
     font-weight: 600;
