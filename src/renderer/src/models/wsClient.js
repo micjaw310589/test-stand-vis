@@ -2,8 +2,9 @@ const rawDataBuffer = [];
 
 export default class WSClient {
 
-  constructor(onDataReceiveCallback) {
+  constructor(onDataReceiveCallback, onErrReceiveCallback) {
     this.onDataReceiveCallback = onDataReceiveCallback;
+    this.onErrReceiveCallback = onErrReceiveCallback;
 
     this.serverUrl = "";
     this.socket = null;
@@ -55,10 +56,18 @@ export default class WSClient {
     };
 
     this.socket.onmessage = (event) => {
-      // console.log("Received:", event.data);
+      const received = event.data;
 
-      rawDataBuffer.push(event.data);
-      this.onDataReceiveCallback(rawDataBuffer);
+      if (received.startsWith("DATA")) {
+        rawDataBuffer.push(received);
+        this.onDataReceiveCallback(rawDataBuffer);
+      }
+      else if (received.startsWith("ERR")) {
+        this.onErrReceiveCallback();
+      }
+      else {
+        console.log("Received unknown message:", received);
+      }
     };
   }
 
