@@ -1,5 +1,4 @@
 <script setup>
-
 const emit = defineEmits(['change']);
 const model = defineModel({type: [String, Number]});
 
@@ -7,15 +6,12 @@ function handleChange(event) {
   const value = event.target.value;
   emit('change', value);
 }
-
 </script>
 
 <template>
-  
   <select v-model="model" @change="handleChange">
     <slot/>
   </select>
-
 </template>
 
 <style scoped>

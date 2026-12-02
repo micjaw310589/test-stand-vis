@@ -3,6 +3,7 @@ import CommandPanel from './components/CommandPanel.vue';
 import ConnectionPanel from './components/ConnectionPanel.vue';
 import BtnDownloadList from './components/controls/BtnDownloadList.vue';
 import DownloadListPage from './components/DownloadListPage.vue';
+import MessagePanel from './components/MessagePanel.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
 
 const currentHash = window.location.hash;
@@ -24,6 +25,10 @@ const currentHash = window.location.hash;
         <TelemetryChart />
         <TelemetryChart />
         <TelemetryChart />
+
+        <div class="bottom-panel">
+          <MessagePanel />
+        </div>
       </div>
     </div>
   </div>
@@ -79,5 +84,10 @@ const currentHash = window.location.hash;
 .main-content :deep(.chart-container) {
   min-width: 0;
   min-height: 0;
+}
+
+.bottom-panel {
+  flex: 1;
+  grid-column: span 2;
 }
 </style>

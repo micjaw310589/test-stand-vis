@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { datasetsDict } from '../../services/chartService';
+import Combobox from './base/Combobox.vue';
 
 const emit = defineEmits(['selectedDataset']);
 const selectedKey = ref("Thermo ch. 1");
@@ -15,7 +16,7 @@ onMounted(emitData);
 
 <template>
 
-  <select
+  <Combobox
     id="set-chart-dataset"
     v-model="selectedKey"
     @change="emitData">
@@ -26,7 +27,6 @@ onMounted(emitData);
       :value="key" >
       {{ key }}
     </option>
-    
-  </select>
+  </Combobox>
 
 </template>
