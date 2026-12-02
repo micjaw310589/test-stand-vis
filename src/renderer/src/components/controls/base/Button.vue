@@ -1,7 +1,3 @@
-<script>
-  
-</script>
-
 <template>
   <button class="btn">
     <slot/>
