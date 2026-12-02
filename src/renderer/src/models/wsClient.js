@@ -58,11 +58,12 @@ export default class WSClient {
     this.socket.onmessage = (event) => {
       const received = event.data;
 
-      if (received.startsWith("DATA")) {
+      if (received.startsWith('\"DATA')) {
         rawDataBuffer.push(received);
         this.onDataReceiveCallback(rawDataBuffer);
+        this.onErrReceiveCallback(received);
       }
-      else if (received.startsWith("ERR")) {
+      else if (received.startsWith('\"ERR')) {
         this.onErrReceiveCallback(received);
       }
       else {
