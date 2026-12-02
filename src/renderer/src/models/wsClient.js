@@ -61,7 +61,7 @@ export default class WSClient {
       if (received.startsWith('\"DATA')) {
         rawDataBuffer.push(received);
         this.onDataReceiveCallback(rawDataBuffer);
-        this.onErrReceiveCallback(received);
+        // this.onErrReceiveCallback(received);
       }
       else if (received.startsWith('\"ERR')) {
         this.onErrReceiveCallback(received);

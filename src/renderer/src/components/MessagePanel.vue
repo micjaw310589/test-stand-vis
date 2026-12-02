@@ -1,10 +1,17 @@
 <script setup>
+import { ref, watch } from 'vue';
 import { errorMsg } from '../services/errorHandler';
+
+const ack = ref(false);
+
+watch(errorMsg, () => {
+  ack.value = false;
+})
 
 </script>
 
 <template>
-  <div v-if="errorMsg">
+  <div v-show="errorMsg || !ack" @click="ack = true">
     <p>{{ errorMsg }}</p>
   </div>
 </template>
