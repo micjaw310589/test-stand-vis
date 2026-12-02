@@ -3,8 +3,8 @@ import { ref } from 'vue';
 import { client } from '../services/chartService';
 import Button from './controls/base/Button.vue';
 import Input from './controls/base/Input.vue';
-import CommandInput from './controls/InputCommand.vue';
 import InputCommand from './controls/InputCommand.vue';
+import Combobox from './controls/base/Combobox.vue';
 
 const lastCommand = ref('');
 const sendStatus = ref('idle'); // 'idle' | 'sent' | 'error'
@@ -92,7 +92,7 @@ function onChannelChange() {
       </div>
     </div>
 
-    <!-- Get File -->
+    <!-- Create File -->
     <div class="section">
       <div class="section-title">Create File</div>
       <div class="split-row">
@@ -115,7 +115,7 @@ function onChannelChange() {
       <div class="section-title">Channels (SET / GET)</div>
       <div class="split-row stretch">
         <div class="stack-col">
-          <select v-model="channel" @change="onChannelChange">
+          <Combobox v-model="channel" @change="onChannelChange">
             <optgroup label="Force (ADS1234)">
               <option v-for="n in 8" :key="`f${n}`" :value="`f${n}`">-f{{ n }}</option>
             </optgroup>
@@ -128,7 +128,7 @@ function onChannelChange() {
             <optgroup label="Output Period [ms]">
               <option v-for="n in 3" :key="`o${n}`" :value="`o${n}`">-o{{ n }}</option>
             </optgroup>
-          </select>
+          </Combobox>
 
           <Input
             v-if="channel.startsWith('o')"
@@ -137,10 +137,10 @@ function onChannelChange() {
             min="0"
             placeholder="ms"
           />
-          <select v-else v-model="setValue">
+          <Combobox v-else v-model="setValue">
             <option value="y">y (on)</option>
             <option value="n">n (off)</option>
-          </select>
+          </Combobox>
         </div>
 
         <div class="stack-col">
@@ -164,18 +164,18 @@ function onChannelChange() {
     <div class="section">
       <div class="section-title">Outputs GPIO</div>
       <div class="grid-2">
-        <select v-model="outChannel">
+        <Combobox v-model="outChannel">
           <option value="o1">-o1</option>
           <option value="o2">-o2</option>
           <option value="o3">-o3</option>
-        </select>
+        </Combobox>
 
-        <select v-model="outMode">
+        <Combobox v-model="outMode">
           <option value="OFF">OFF</option>
           <option value="PULSE">PULSE</option>
           <option value="PERSIST">PERSIST</option>
           <option value="API">API</option>
-        </select>
+        </Combobox>
       </div>
       <div class="grid-3">
         <Button
@@ -199,7 +199,7 @@ function onChannelChange() {
       </div>
     </div>
 
-    <!-- Raw command input (at the bottom) -->
+    <!-- Raw command input -->
     <div class="section">
       <div class="section-title">Custom Command</div>
       <form class="split-row" @submit.prevent="sendRaw">
@@ -280,24 +280,6 @@ function onChannelChange() {
   flex-direction: column;
   gap: 8px;
   min-width: 0;
-}
-
-select {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  background-color: #27272a;
-  color: #f4f4f5;
-  border: 1px solid #3f3f46;
-  padding: 7px 10px;
-  border-radius: 2px;
-  font-size: 13px;
-  transition: border-color 0.2s;
-}
-
-select:focus {
-  outline: none;
-  border-color: #3b82f6;
 }
 
 :deep(.input-group) {
