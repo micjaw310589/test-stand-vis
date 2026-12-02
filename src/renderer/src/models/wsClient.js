@@ -63,7 +63,7 @@ export default class WSClient {
         this.onDataReceiveCallback(rawDataBuffer);
       }
       else if (received.startsWith("ERR")) {
-        this.onErrReceiveCallback();
+        this.onErrReceiveCallback(received);
       }
       else {
         console.log("Received unknown message:", received);

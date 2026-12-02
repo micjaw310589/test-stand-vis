@@ -1,10 +1,12 @@
 import { reactive } from "vue";
 import WSClient from "../models/wsClient";
 import { charts, parseData } from "../store/chartDataStore";
+import { handleError } from "./errorHandler";
 
-export const client = reactive(
-  new WSClient(parseData)
-);
+export const client = reactive(new WSClient(
+  parseData,
+  handleError
+));
 
 export const datasetsDict = new Map([
   ["Thermo ch. 1", charts.thermo_ch1_0x11.data],

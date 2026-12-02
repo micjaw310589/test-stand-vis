@@ -87,7 +87,13 @@ const currentHash = window.location.hash;
 }
 
 .bottom-panel {
-  flex: 1;
+  display: flex;
   grid-column: span 2;
+  height: 40px;
 }
+
+.bottom-panel :deep(div){
+  flex: 1;
+}
+
 </style>
