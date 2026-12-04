@@ -1,7 +1,10 @@
 import Papa from 'papaparse';
+import { toRaw } from 'vue';
 
-function prepareCsvExport(arrays) {
-  const csvBlocks = arrays.map(({title, data}) => {
+function prepareCsvExport(chartsObj) {
+  const rawCharts = toRaw(chartsObj)
+
+  const csvBlocks = Object.entries(rawCharts).map(({title, data}) => {
     const block = Papa.unparse(data, {
       delimiter: ';',
       header: true

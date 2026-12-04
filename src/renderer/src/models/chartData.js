@@ -1,3 +1,5 @@
+import Papa from "papaparse";
+
 export default class ChartData {
   _data = [];
   _interval = 250;
@@ -31,5 +33,20 @@ export default class ChartData {
 
   incrementTime() {
     this._timeElapsed += this._interval;
+  }
+
+  toCsv(valueHeader = 'Wartość') {
+    const format = (v) => String(v ?? '').replace('.', ',');
+
+    return Papa.unparse(
+      {
+        fields: ['Czas [s]', valueHeader],
+        data: this._data.map(([x, y]) => [format(x / 1000), format(y)]),
+      },
+      {
+        delimiter: ';',
+        newline: '\r\n',
+      }
+    );
   }
 }
