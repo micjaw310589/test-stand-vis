@@ -52,4 +52,6 @@ npm run dev
 
 + [x] add data export/import to CSV
 + [ ] add "new reading"/"clear charts" button
++ [ ] update messagepanel by adding message type enum(?) for success
++ [ ] improve ui a little
 + [ ] refactor components (mainly divide big components into smaller ones and clean up css) (really not fond of that bullet point)

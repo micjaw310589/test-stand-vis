@@ -18,6 +18,12 @@ export const charts = reactive({
   internal_adc_ch3_0x43: new ChartData(),
 });
 
+export function resetAllCharts() {
+  for (const value of Object.values(charts)) {
+    value.reset();
+  }
+}
+
 export function parseData(buffer){
 
   if (buffer.length < 1) {
