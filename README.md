@@ -50,6 +50,6 @@ npm run dev
 + [x] distinguish one frame from another in websocket onmessage (DATA and ERR)
 + [x] display ERR's in MessagePanel (create a component for that).
 
-+ [ ] add data export/import to CSV
++ [x] add data export/import to CSV
 + [ ] add "new reading"/"clear charts" button
 + [ ] refactor components (mainly divide big components into smaller ones and clean up css) (really not fond of that bullet point)
