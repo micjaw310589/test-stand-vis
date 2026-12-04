@@ -1,7 +1,6 @@
 import Papa from 'papaparse';
 
-export function exportCSV(arrays, filename = 'charts.csv') {
-
+function prepareCsvExport(arrays) {
   const csvBlocks = arrays.map(({title, data}) => {
     const block = Papa.unparse(data, {
       delimiter: ';',
@@ -11,7 +10,23 @@ export function exportCSV(arrays, filename = 'charts.csv') {
     return `${title}\r\n${block}`;
   });
 
-  const fullCsv = '\uFEFF' + csvBlocks.join('\r\n\r\n\r\n');
-  // downloadCSV(fullCsv, filename);
+  const fullCsv = csvBlocks.join('\r\n\r\n\r\n');
+  return fullCsv;
 }
 
+async function saveCsv(csv, filename = 'charts.csv'){
+  try {
+    const result = await window.api.saveCsv(csv, filename);
+    if (result.saved) {
+      alert(`Zapisano: ${result.filePath}`);
+    }
+  }
+  catch (err) {
+    alert(`Błąd zapisu: ${err.message}`);
+  }
+}
+
+export async function exportCsv(arrays, filename = 'charts.csv') {
+  const rawCsv = prepareCsvExport(arrays);
+  await saveCsv(rawCsv, filename);
+}

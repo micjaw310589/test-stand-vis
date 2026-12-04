@@ -5,6 +5,7 @@ import { electronAPI } from '@electron-toolkit/preload'
 const api = {
   request: (url, options) => ipcRenderer.invoke('http-request', {url, options}),
   openWindow: (route) => ipcRenderer.invoke('open-window', route),
+  saveCsv: (rawCsv, defaultName) => ipcRenderer.invoke('save-csv', rawCsv, defaultName),
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

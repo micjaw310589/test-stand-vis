@@ -1,7 +1,8 @@
-import { app, shell, BrowserWindow, ipcMain, net } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, net, dialog } from 'electron'
 import path, { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { promises } from 'fs';
 
 const SERVER_BASE_URL = 'http://localhost:5000';
 
@@ -97,4 +98,21 @@ ipcMain.handle('open-window', (_event, route) => {
 
   const targetUrl = new URL(route, SERVER_BASE_URL).toString();
   childWindow.loadURL(targetUrl);
-})
+});
+
+ipcMain.handle('save-csv', async (event, rawCsv, defaultName) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+
+  const { canceled, filePath } = await dialog.showSaveDialog(win, {
+    title: 'Save CSV File',
+    defaultPath: path.join(app.getPath('desktop'), defaultName),
+    filters: [{ name: 'Pliki CSV', extensions: ['csv'] }],
+  });
+
+  if (canceled) {
+    return { saved: false };
+  }
+
+  await promises.writeFile(filePath, '\uFEFF' + rawCsv, 'utf8');
+  return { saved: true, filePath };
+});
