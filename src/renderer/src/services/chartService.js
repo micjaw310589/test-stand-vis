@@ -1,11 +1,11 @@
 import { reactive } from "vue";
 import WSClient from "../models/wsClient";
 import { charts, parseData } from "../store/chartDataStore";
-import { handleError } from "./errorHandler";
+import { messageHandler } from "./messageHandler";
 
 export const client = reactive(new WSClient(
   parseData,
-  handleError
+  messageHandler
 ));
 
 export const datasetsDict = new Map([

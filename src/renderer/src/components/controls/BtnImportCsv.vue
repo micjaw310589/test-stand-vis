@@ -2,7 +2,7 @@
 import Papa from 'papaparse';
 import { charts } from '../../store/chartDataStore';
 import Button from './base/Button.vue';
-import { handleError } from '../../services/errorHandler.js';
+import { messageHandler } from '../../services/messageHandler.js';
 
 
 function loadChartsFromCsv(content) {
@@ -47,9 +47,9 @@ async function importCharts() {
     }
 
     loadChartsFromCsv(result.content);
-    handleError(`Loaded: ${result.filePath}`);
+    messageHandler(`Loaded: ${result.filePath}`, true);
   } catch (err) {
-    handleError(`Import failed: ${err.message}`);
+    messageHandler(`Import failed: ${err.message}`);
   }
 }
 

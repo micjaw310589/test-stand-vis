@@ -2,7 +2,7 @@
 import Button from './base/Button.vue';
 import Papa from 'papaparse';
 import { charts } from '../../store/chartDataStore.js';
-import { handleError } from '../../services/errorHandler.js';
+import { messageHandler } from '../../services/messageHandler.js';
 
 function bundleCsv() {
   const entries = Object.entries(charts).filter(([, chart]) => chart.data.length);
@@ -34,17 +34,17 @@ async function saveCsv(csv, filename = 'charts.csv'){
   try {
     const result = await window.api.saveCsv(csv, filename);
     if (result.saved) {
-      handleError(`Saved: ${result.filePath}`);
+      messageHandler(`Saved: ${result.filePath}`, true);
     }
   }
   catch (err) {
-    handleError(`Export failed: ${err.message}`);
+    messageHandler(`Export failed: ${err.message}`);
   }
 }
 
 async function exportCharts() {
   if (!Object.values(charts).some((chart) => chart.data.length)) {
-    handleError('No data to export');
+    messageHandler('No data to export');
     return;
   }
 
@@ -52,7 +52,7 @@ async function exportCharts() {
     const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'); // czas UTC
     await saveCsv(bundleCsv(), `readings_${stamp}.csv`);
   } catch (err) {
-    handleError(`Export failed: ${err.message}`);
+    messageHandler(`Export failed: ${err.message}`);
   }
 }
 
