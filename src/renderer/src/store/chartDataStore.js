@@ -15,7 +15,7 @@ export const charts = reactive({
   force2_ch8_0x34: new ChartData(),
   internal_adc_ch1_0x41: new ChartData(),
   internal_adc_ch2_0x42: new ChartData(),
-  internal_adc_ch3_0x43: new ChartData()
+  internal_adc_ch3_0x43: new ChartData(),
 });
 
 export function parseData(buffer){
