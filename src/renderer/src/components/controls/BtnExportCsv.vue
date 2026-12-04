@@ -34,25 +34,25 @@ async function saveCsv(csv, filename = 'charts.csv'){
   try {
     const result = await window.api.saveCsv(csv, filename);
     if (result.saved) {
-      handleError(`Zapisano: ${result.filePath}`);
+      handleError(`Saved: ${result.filePath}`);
     }
   }
   catch (err) {
-    handleError(`Błąd zapisu: ${err.message}`);
+    handleError(`Export failed: ${err.message}`);
   }
 }
 
 async function exportCharts() {
   if (!Object.values(charts).some((chart) => chart.data.length)) {
-    handleError('Brak danych do eksportu');
+    handleError('No data to export');
     return;
   }
 
   try {
     const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'); // czas UTC
-    await saveCsv(bundleCsv(), `pomiary_${stamp}.csv`);
+    await saveCsv(bundleCsv(), `readings_${stamp}.csv`);
   } catch (err) {
-    handleError(`Błąd eksportu: ${err.message}`);
+    handleError(`Export failed: ${err.message}`);
   }
 }
 

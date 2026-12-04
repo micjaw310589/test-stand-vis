@@ -6,7 +6,6 @@ import BtnExportCsv from './components/controls/BtnExportCsv.vue';
 import DownloadListPage from './components/DownloadListPage.vue';
 import MessagePanel from './components/MessagePanel.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
-import { exportCsv } from './services/csv.js';
 
 const currentHash = window.location.hash;
 </script>
