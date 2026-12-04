@@ -11,13 +11,13 @@ watch(errorMsg, () => {
 </script>
 
 <template>
-  <div v-show="errorMsg && !ack" @click="ack = true">
-    <p>{{ errorMsg }}</p>
+  <div class="message-box" v-show="errorMsg && !ack" @click="ack = true">
+    <p class="content">{{ errorMsg }}</p>
   </div>
 </template>
 
 <style scoped>
-div {
+.message-box {
   min-width: 0;
   display: flex;
   background-color: rgba(239, 68, 68, 0.2);
@@ -31,7 +31,7 @@ div {
   padding-right: 7px;
 }
 
-p {
+.content {
   min-width: 0;
   font-weight: bold;
   white-space: nowrap;
