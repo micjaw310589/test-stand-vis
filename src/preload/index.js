@@ -6,6 +6,7 @@ const api = {
   request: (url, options) => ipcRenderer.invoke('http-request', {url, options}),
   openWindow: (route) => ipcRenderer.invoke('open-window', route),
   saveCsv: (rawCsv, defaultName) => ipcRenderer.invoke('save-csv', rawCsv, defaultName),
+  loadCsv: () => ipcRenderer.invoke('load-csv'),
 }
 
 // Use `contextBridge` APIs to expose Electron APIs to

@@ -3,6 +3,7 @@ import CommandPanel from './components/CommandPanel.vue';
 import ConnectionPanel from './components/ConnectionPanel.vue';
 import BtnDownloadList from './components/controls/BtnDownloadList.vue';
 import BtnExportCsv from './components/controls/BtnExportCsv.vue';
+import BtnImportCsv from './components/controls/BtnImportCsv.vue';
 import DownloadListPage from './components/DownloadListPage.vue';
 import MessagePanel from './components/MessagePanel.vue';
 import TelemetryChart from './components/TelemetryChart.vue';
@@ -18,6 +19,7 @@ const currentHash = window.location.hash;
       <div class="sidebar">
         <ConnectionPanel />
         <CommandPanel />
+        <BtnImportCsv />
         <BtnExportCsv />
         <BtnDownloadList class="download-btn" />
       </div>

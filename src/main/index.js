@@ -3,6 +3,7 @@ import path, { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { promises } from 'fs';
+import { readFile } from 'fs/promises';
 
 const SERVER_BASE_URL = 'http://localhost:5000';
 
@@ -104,9 +105,9 @@ ipcMain.handle('save-csv', async (event, rawCsv, defaultName) => {
   const win = BrowserWindow.fromWebContents(event.sender);
 
   const { canceled, filePath } = await dialog.showSaveDialog(win, {
-    title: 'Save CSV File',
+    title: 'Export CSV File',
     defaultPath: path.join(app.getPath('desktop'), defaultName),
-    filters: [{ name: 'Pliki CSV', extensions: ['csv'] }],
+    filters: [{ name: 'CSV Files', extensions: ['csv'] }],
   });
 
   if (canceled) {
@@ -116,3 +117,21 @@ ipcMain.handle('save-csv', async (event, rawCsv, defaultName) => {
   await promises.writeFile(filePath, '\uFEFF' + rawCsv, 'utf8');
   return { saved: true, filePath };
 });
+
+ipcMain.handle('load-csv', async (event) => {
+  const win = BrowserWindow.fromWebContents(event.sender);
+
+  const { canceled, filePaths } = await dialog.showOpenDialog(win, {
+    title: 'Import CSV File',
+    properties: ['openFile'],
+    filters: [{ name: 'CSV Files', extensions: ['csv'] }],
+  });
+
+  if (canceled) {
+    return { opened: false };
+  }
+
+  const content = await readFile(filePaths[0], 'utf-8');
+  return { opened: true, filePath: filePaths[0], content };
+}
+);
